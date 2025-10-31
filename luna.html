@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUNA Lounge & Bar</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --main-bg: #FFFFFF;
+            --main-text: #00A5B4;
+            --gold: #D4AF37;
+            --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--main-bg);
+            color: var(--main-text);
+            overflow-x: hidden;
+        }
+
+        /* === ЗАСТАВКА === */
+        .splash {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+
+        .splash.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .splash-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 5rem;
+            font-weight: 700;
+            color: var(--main-text);
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .splash-logo::after {
+            content: '';
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            width: 12px;
+            height: 12px;
+            background: var(--gold);
+            border-radius: 50%;
+            animation: twinkle 2s infinite;
+        }
+
+        .splash-subtitle {
+            font-size: 1.2rem;
+            color: #777;
+            letter-spacing: 2px;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* === ОСНОВНОЙ САЙТ === */
+        .hero {
+            text-align: center;
+            padding: 80px 20px 40px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            color: var(--main-text);
+        }
+
+        .search-container {
+            max-width: 500px;
+            margin: 0 auto 30px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 12px 20px;
+            border: 1px solid #ddd;
+            border-radius: 30px;
+            font-size: 1rem;
+            outline: none;
+            color: var(--main-text);
+        }
+
+        .menu-nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 30px;
+            padding: 0 10px;
+        }
+
+        .menu-nav button {
+            background: #f0f9fa;
+            color: var(--main-text);
+            border: 1px solid #cce6e9;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .menu-nav button:hover,
+        .menu-nav button.active {
+            background: var(--main-text);
+            color: white;
+        }
+
+        .menu-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .menu-section {
+            background: #f8fbfc;
+            border: 1px solid #e0f2f4;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            overflow: hidden;
+            display: none;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .menu-section.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-header {
+            padding: 16px 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #edf7f9;
+            border-bottom: 1px solid #d0eef1;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            color: var(--main-text);
+        }
+
+        .menu-items {
+            padding: 20px;
+            display: grid;
+            gap: 14px;
+        }
+
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 14px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 165, 180, 0.1);
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+
+        .menu-section.active .menu-item {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .item-info { flex: 1; }
+        .item-name { font-weight: 600; margin-bottom: 4px; color: var(--main-text); }
+        .bilingual { font-size: 0.85rem; color: var(--gold); margin-bottom: 6px; }
+        .item-desc { font-size: 0.85rem; color: #666; }
+        .item-price {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            color: var(--gold);
+            background: rgba(212, 175, 55, 0.1);
+            padding: 6px 12px;
+            border-radius: 18px;
+            min-width: 70px;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .section-title { font-size: 1.4rem; }
+            .menu-item { flex-direction: column; align-items: flex-start; }
+            .item-price { margin-top: 10px; align-self: flex-start; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ЗАСТАВКА -->
+    <div class="splash" id="splash">
+        <div class="splash-logo">LUNA</div>
+        <div class="splash-subtitle">Lounge & Bar • 24/7</div>
+    </div>
+
+    <!-- ОСНОВНОЙ КОНТЕНТ -->
+    <section class="hero">
+        <h1>LUNA LOUNGE & BAR</h1>
+        <p>Полное меню доступно круглосуточно</p>
+    </section>
+
+    <div class="search-container">
+        <input type="text" class="search-input" id="searchInput" placeholder="Поиск по меню...">
+    </div>
+
+    <div class="menu-nav" id="categoryNav"></div>
+
+    <div class="menu-container" id="menuContainer"></div>
+
+    <script>
+        // === ПОЛНЫЕ ДАННЫЕ МЕНЮ ===
+        const menuData = [
+            {
+                id: 'coffee',
+                title: 'Кофе / Coffee',
+                icon: '☕',
+                items: [
+                    { name: 'Эспрессо / Американо', en: 'Espresso / Americano', desc: '40 / 150 мл', price: '280 ₽' },
+                    { name: 'Двойной эспрессо', en: 'Double Espresso', desc: '100 мл', price: '350 ₽' },
+                    { name: 'Флэт Уайт', en: 'Flat White', desc: '160 мл', price: '380 ₽' },
+                    { name: 'Айс Капучино', en: 'Iced Cappuccino', desc: '200 мл', price: '350 ₽' },
+                    { name: 'Матча Латте', en: 'Matcha Latte', desc: '300 мл', price: '350 ₽' },
+                    { name: 'Горячий Шоколад / Какао', en: 'Hot Chocolate / Cocoa', desc: '100 / 200 мл', price: '390 / 320 ₽' },
+                    { name: 'Латте', en: 'Latte', desc: '300 мл', price: '380 ₽' },
+                    { name: 'Кофе по-восточному', en: 'Oriental Coffee', desc: '50 мл', price: '290 ₽' },
+                    { name: 'Капучино', en: 'Cappuccino', desc: '200 мл', price: '320 ₽' },
+                    { name: 'ДВОЙНОЙ Капучино', en: 'DOUBLE Cappuccino', desc: '300 мл', price: '380 ₽' },
+                    { name: 'XL Капучино / Латте', en: 'XL Cappuccino / Latte', desc: '400 мл', price: '480 ₽' },
+                    { name: 'Раф Кофе', en: 'Raf Coffee', desc: '200 мл', price: '390 ₽' }
+                ]
+            },
+            {
+                id: 'tea',
+                title: 'Чай листовой / Leaf Tea',
+                icon: '🍵',
+                items: [
+                    { name: 'Шиповник', en: 'Rose hip', desc: '400 мл', price: '590 ₽' },
+                    { name: 'Чай в ассортименте', en: 'Assortment of tea', desc: 'ассам, сенча, жасмин, молочный улун, эрл грей, фруктовая мечта, женьшень, ромашка, травяной сбор, дарджилинг, матча • 400 мл', price: '470 ₽' }
+                ]
+            },
+            {
+                id: 'drinks',
+                title: 'Напитки / Drinks',
+                icon: '🥤',
+                items: [
+                    { name: 'Милкшейки в ассортименте', en: 'Assortment of Milkshakes', desc: 'ванильный, шоколадный, клубничный, банановый • 300 мл', price: '430 ₽' },
+                    { name: 'Свежевыжатый сок в ассортименте', en: 'Assortment of freshly squeezed Juice', desc: 'апельсин, яблоко, грейпфрут • 200 / 300 мл', price: '500 / 750 ₽' },
+                    { name: 'Сельдереевый / морковный свежевыжатый сок', en: 'Celery / carrot fresh juice', desc: '200 / 300 мл', price: '400 / 600 ₽' },
+                    { name: 'Сок Рич в ассортименте', en: 'Assortment of Rich Juice', desc: 'апельсин, яблоко, томат, вишня, ананас, персик • 200 мл', price: '330 ₽' },
+                    { name: 'Берн, энергетический напиток', en: 'Burn energy drink', desc: '330 мл', price: '390 ₽' },
+                    { name: 'Газированные напитки в ассортименте', en: 'Assortment of soft drinks', desc: 'Рич Кола, Рич Кола без сахара, Добрый Лайм-Лимон, Добрый Апельсин, Рич Индиан Тоник, Рич Тоник Биттер Лемон • 330 мл', price: '290 ₽' },
+                    { name: 'Тассай, Казахстан', en: 'Tassay, Kazakhstan', desc: 'негазированная / с газом • 250 / 750 мл', price: '290 / 520 ₽' },
+                    { name: 'Архыз, Россия', en: 'Arkhiz, Russia', desc: 'негазированная / с газом • 500 мл', price: '400 ₽' }
+                ]
+            },
+            {
+                id: 'gelato',
+                title: 'Джелато и сорбеты / Gelato & Sorbets',
+                icon: '🍨',
+                items: [
+                    { name: 'Сет джелато / сорбетов из 6 видов', en: 'Gelato / Sorbets Set of 6 types', desc: '180 гр', price: '690 ₽' },
+                    { name: 'Пломбир сливочный', en: 'Cream ice', desc: '50г', price: '250 ₽' },
+                    { name: 'Нутелла', en: 'Nutella', desc: '50г', price: '250 ₽' },
+                    { name: 'Молочный шоколад', en: 'Milk chocolate', desc: '50г', price: '250 ₽' },
+                    { name: 'Солёная карамель', en: 'Salt caramel', desc: '50г', price: '250 ₽' },
+                    { name: 'Фисташка', en: 'Pistachio', desc: '50г', price: '250 ₽' },
+                    { name: 'Банан и шоколад', en: 'Banana and chocolate', desc: '50г', price: '250 ₽' },
+                    { name: 'Манго на кокосовых сливках', en: 'Mango with coconut cream', desc: '50г', price: '250 ₽' },
+                    { name: 'Малина', en: 'Raspberries', desc: '50г', price: '250 ₽' },
+                    { name: 'Клубника', en: 'Strawberry', desc: '50г', price: '250 ₽' },
+                    { name: 'Груша и базилик', en: 'Pear and basil', desc: '50г', price: '250 ₽' },
+                    { name: 'Красный апельсин', en: 'Red orange', desc: '50г', price: '250 ₽' },
+                    { name: 'Лайм и лимон', en: 'Lime and lemon', desc: '50г', price: '250 ₽' }
+                ]
+            },
+            {
+                id: 'salads',
+                title: 'Салаты и закуски / Salads and Starters',
+                icon: '🥗',
+                items: [
+                    { name: 'Греческий салат', en: 'Greek salad', desc: 'свежие овощи с оливками и греческим сыром • 275 гр', price: '590 ₽' },
+                    { name: 'Цезарь с креветками', en: 'Caesar with shrimps', desc: 'креветки, листья салата, пармезан, крутоны • 230 гр', price: '970 ₽' },
+                    { name: 'Цезарь с курицей', en: 'Caesar with chicken', desc: 'филе цыпленка, листья салата, пармезан, крутоны • 200 гр', price: '650 ₽' },
+                    { name: 'Ассорти сыров', en: 'Cheeses plate', desc: 'дор блю, камамбер, пармезан, гауда • 140 гр', price: '990 ₽' },
+                    { name: 'Сельдь с жареным картофелем', en: 'Marinated herring with fried potato', desc: '190 гр', price: '490 ₽' },
+                    { name: 'Тартар из говядины', en: 'Beef tartar', desc: '260 гр', price: '890 ₽' }
+                ]
+            },
+            {
+                id: 'soups',
+                title: 'Супы / Soups',
+                icon: '🍲',
+                items: [
+                    { name: 'Борщ с говядиной', en: 'Borsch with beef', desc: '450 гр', price: '550 ₽' },
+                    { name: 'Куриный бульон', en: 'Chicken noodle soup', desc: 'с баварской лапшой шпецле • 350 гр', price: '390 ₽' }
+                ]
+            },
+            {
+                id: 'pizza',
+                title: 'Пицца / Pizza',
+                icon: '🍕',
+                items: [
+                    { name: 'Маргарита', en: 'Pizza Margherita', desc: '380 гр', price: '550 ₽' },
+                    { name: 'Баварская', en: 'Bavarian', desc: 'томаты, бекон, куриные колбаски, перец, лук, пармезан • 480 гр', price: '670 ₽' },
+                    { name: 'Четыре сыра', en: 'Quattro formaggi', desc: 'дор блю, камамбер, пармезан, гауда • 380 гр', price: '730 ₽' }
+                ]
+            },
+            {
+                id: 'pasta',
+                title: 'Паста / Pasta',
+                icon: '🍝',
+                items: [
+                    { name: 'Фузилли Арабьята с томатным соусом', en: 'Fusilli Arrabiata with tomato sauce', desc: '280 гр', price: '990 ₽' },
+                    { name: 'Спагетти карбонара', en: 'Spaghetti carbonara', desc: '300 гр', price: '1 050 ₽' },
+                    { name: 'Фузилли с курицей и грибами в сливках', en: 'Fusilli with chicken and mushrooms', desc: '330 гр', price: '1 150 ₽' },
+                    { name: 'Сливочный цыпленок с грибами', en: 'Chicken with mushrooms and cream sauce', desc: '450 гр', price: '890 ₽' },
+                    { name: 'Феттучини с креветками и цукини', en: 'Fettuccine with shrimps and zucchini', desc: '320 гр', price: '1 150 ₽' }
+                ]
+            },
+            {
+                id: 'main',
+                title: 'Основные блюда / Main Course',
+                icon: '🍖',
+                items: [
+                    { name: 'Свиные ребрышки', en: 'Spare ribs', desc: 'с соусом барбекю, печеным картофелем и сметаной • 480 гр', price: '1 150 ₽' },
+                    { name: 'Бефстроганов', en: 'Beef stroganoff', desc: '380 гр', price: '1 490 ₽' },
+                    { name: 'Фиш & чипс', en: 'Fish & chips', desc: '320 гр', price: '850 ₽' },
+                    { name: 'Клаб-сэндвич с картофелем фри', en: 'Club sandwich with french fries', desc: '380 гр', price: '750 ₽' }
+                ]
+            },
+            {
+                id: 'snacks',
+                title: 'Закуски к пиву / Beer Snacks',
+                icon: '🍟',
+                items: [
+                    { name: 'Гренки с чесночным соусом', en: 'Fried garlic croutons', desc: '210 гр', price: '390 ₽' },
+                    { name: 'Сырные палочки', en: 'Cheese sticks', desc: 'моцарелла во фритюре • 180 гр', price: '590 ₽' },
+                    { name: 'Луковые кольца', en: 'Onion rings', desc: 'обжаренные во фритюре • 130 гр', price: '350 ₽' },
+                    { name: 'Куриные стрипсы', en: 'Chicken strips', desc: 'обжаренные во фритюре • 180 гр', price: '640 ₽' },
+                    { name: 'Кольца кальмара в кляре', en: 'Squid rings', desc: '175 гр', price: '630 ₽' },
+                    { name: 'Картофель фри с фирменным соусом', en: 'French fries with special Chef\'s sauce', desc: '180 гр', price: '380 ₽' }
+                ]
+            },
+            {
+                id: 'sparkling',
+                title: 'Игристое вино / Sparkling Wine',
+                icon: '🥂',
+                items: [
+                    { name: 'Маркес де Ларес Кава DO, белое брют, Испания', en: 'Marques de Lares Cava DO, white brut, Spain', desc: '750 мл', price: '4 500 ₽' },
+                    { name: 'Просекко Бруни, брют, Италия', en: 'Prosecco Bruni, brut, Italy', desc: '750 мл', price: '5 900 ₽' },
+                    { name: 'Гранд Кюве 1531 Креман де Лиму, брют, Франция', en: 'Grande Cuvee 1531 Cremant de Limoux, brut, France', desc: '750 мл', price: '9 900 ₽' },
+                    { name: 'Шампань Бернар Реми Гран Крю, брют, Франция', en: 'Champagne Bernard Remy Grand Cru, brut, France', desc: '750 мл', price: '18 900 ₽' },
+                    { name: 'Кубань Вино Меланж, брют, Россия', en: 'Kuban Wine Melange, brut, Russia', desc: '125 / 750 мл', price: '390 / 2 340 ₽' },
+                    { name: 'Каза Дефра Просекко, Венето, Италия', en: 'Casa Defra Prosecco, Veneto, Italy', desc: '200 мл', price: '2 390 ₽' }
+                ]
+            },
+            {
+                id: 'white-wine',
+                title: 'Белое вино / White Wine',
+                icon: '🥂',
+                items: [
+                    { name: 'Шато Тамань Селект Шардоне, сухое, Россия', en: 'Chateau Tamagne Select Chardonnay, dry, Russia', desc: '125 / 750 мл', price: '400 / 2 400 ₽' },
+                    { name: 'Селлар Селекшн Совиньон Блан, сухое, Чили', en: 'Cellar Selection Sauvignon Blanc, dry, Chile', desc: '125 / 750 мл', price: '600 / 3 600 ₽' },
+                    { name: 'Гевюрцтраминер, п/сух., Германия', en: 'Gewürztraminer, semi-dry, Germany', desc: '750 мл', price: '4 900 ₽' },
+                    { name: 'Рислинг Каннис, п/сух., Германия', en: 'Riesling Cannis, semi-dry, Germany', desc: '750 мл', price: '5 200 ₽' },
+                    { name: 'Альма Романа Пино Гриджо, сухое, Италия', en: 'Alma Romana Pinot Grigio, dry, Italy', desc: '750 мл', price: '4 300 ₽' },
+                    { name: 'Шенен Блан Риго Риго, сухое, ЮАР', en: 'Chenin Blanc Rigo Rigo, dry, South Africa', desc: '750 мл', price: '3 600 ₽' }
+                ]
+            },
+            {
+                id: 'red-wine',
+                title: 'Красное вино / Red Wine',
+                icon: '🍷',
+                items: [
+                    { name: 'Шато Тамань Селект Руж, сухое, Россия', en: 'Chateau Tamagne Select Rouge, dry, Russia', desc: '125 / 750 мл', price: '400 / 2 400 ₽' },
+                    { name: 'Мальбек Финка Лас Морас, сухое, Аргентина', en: 'Finca las Moras Malbec, dry, Argentina', desc: '750 мл', price: '4 000 ₽' },
+                    { name: 'Конти Серристори Кьянти DOCG, сухое, Италия', en: 'Conti Serristori Chianti DOCG, dry, Italy', desc: '750 мл', price: '5 200 ₽' },
+                    { name: 'Трапиче Каберне Совиньон, сухое, Аргентина', en: 'Trapiche Cabernet Sauvignon, dry, Argentina', desc: '750 мл', price: '4 000 ₽' },
+                    { name: 'Селлар Селекшн Каберне Совиньон, п/сух., Чили', en: 'Cellar Selection Cabernet Sauvignon, semi-dry, Chile', desc: '125 / 750 мл', price: '600 / 3 600 ₽' },
+                    { name: 'Альма Романа Санджовезе, п/сух., Италия', en: 'Alma Romana Sangiovese, semi-dry, Italy', desc: '750 мл', price: '3 500 ₽' }
+                ]
+            },
+            {
+                id: 'cognac',
+                title: 'Коньяк / Cognac',
+                icon: '🥃',
+                items: [
+                    { name: 'Курвуазье VS, Франция', en: 'Courvoisier VS France', desc: '40 мл', price: '1 550 ₽' },
+                    { name: 'Хеннесси VSOP, Франция', en: 'Hennessy VSOP, France', desc: '40 мл', price: '1 990 ₽' },
+                    { name: 'Курвуазье VSOP, Франция', en: 'Courvoisier VSOP, France', desc: '40 мл', price: '1 700 ₽' },
+                    { name: 'Мартель VSOP, Франция', en: 'Martell VSOP, France', desc: '40 мл', price: '1 650 ₽' },
+                    { name: 'Хеннесси VS, Франция', en: 'Hennessy VS, France', desc: '40 мл', price: '1 490 ₽' },
+                    { name: 'Мартель VS, Франция', en: 'Martell VS, France', desc: '40 мл', price: '1 350 ₽' },
+                    { name: 'Реми Мартен VSOP, Франция', en: 'Remy Martin VSOP, France', desc: '40 мл', price: '1 490 ₽' },
+                    { name: 'Арарат 5*, Армения', en: 'Ararat 5*, Armenia', desc: '40 мл', price: '740 ₽' }
+                ]
+            },
+            {
+                id: 'whisky',
+                title: 'Виски / Whisky',
+                icon: '🥃',
+                items: [
+                    { name: 'Феймос Граус, Шотландия', en: 'The Famous Grouse Finest, Scotland', desc: '40 мл', price: '590 ₽' },
+                    { name: 'Дж.Уокер Ред Лейбл, Шотландия', en: 'J.Walker Red Label, Scotland', desc: '40 мл', price: '650 ₽' },
+                    { name: 'Мейкерс Марк, бурбон, Кентукки', en: 'Maker\'s Mark, Bourbon, Kentucky', desc: '40 мл', price: '1 090 ₽' },
+                    { name: 'Джемисон, Ирландия', en: 'Jameson, Ireland', desc: '40 мл', price: '740 ₽' },
+                    { name: 'Дюарс Уайт Лейбл, Шотландия', en: 'Dewars White Label, Scotland', desc: '40 мл', price: '650 ₽' },
+                    { name: 'Джек Дениелс Олд №7, Теннесси', en: 'Jack Daniel\'s Old №7, Tennessee', desc: '40 мл', price: '840 ₽' },
+                    { name: 'Дюарс 12 лет Спешиал Резерв, Шотландия', en: 'Dewars 12 yo Special Reserve, Scotland', desc: '40 мл', price: '980 ₽' },
+                    { name: 'Дж.Уокер Блэк Лейбл, Шотландия', en: 'J.Walker Black Label, Scotland', desc: '40 мл', price: '990 ₽' },
+                    { name: 'Джим Бим, бурбон, Кентукки', en: 'Jim Beam, Bourbon, Kentucky', desc: '40 мл', price: '650 ₽' },
+                    { name: 'Вильям Лоусонс, Россия', en: 'William Lawson\'s, Russia', desc: '40 мл', price: '490 ₽' },
+                    { name: 'Гленморанджи Ориджинал, Хайленд', en: 'Glenmorangie Original, Highland', desc: '40 мл', price: '1 290 ₽' },
+                    { name: 'Гленфиддик 12 лет, Спейсайд', en: 'Glenfiddich 12 yo, Speyside', desc: '40 мл', price: '1 490 ₽' }
+                ]
+            },
+            {
+                id: 'vodka',
+                title: 'Водка / Vodka',
+                icon: '🥃',
+                items: [
+                    { name: 'Русский Стандарт Ориджинал, Россия', en: 'Russian Standard Original, Russia', desc: '40 мл', price: '390 ₽' },
+                    { name: 'Белуга Золотая Линия, Россия', en: 'Beluga Gold Line, Russia', desc: '40 мл', price: '1 290 ₽' },
+                    { name: 'Белуга Нобл, Россия', en: 'Beluga Noble, Russia', desc: '40 мл', price: '650 ₽' },
+                    { name: 'Онегин, Россия', en: 'Onegin, Russia', desc: '40 мл', price: '590 ₽' },
+                    { name: 'Финляндия Классик, Финляндия', en: 'Finlandia Classic, Finland', desc: '40 мл', price: '540 ₽' },
+                    { name: 'Грей Гуз, Франция', en: 'Grey Goose, France', desc: '40 мл', price: '780 ₽' }
+                ]
+            },
+            {
+                id: 'liquor',
+                title: 'Ликер / Liquor',
+                icon: '🥃',
+                items: [
+                    { name: 'Лимончелло', en: 'Limoncello', desc: '40 мл', price: '590 ₽' },
+                    { name: 'Апероль, Италия', en: 'Aperol, Italy', desc: '40 мл', price: '550 ₽' },
+                    { name: 'Болс Кофе, Голландия', en: 'Bols Coffee, Holland', desc: '40 мл', price: '590 ₽' },
+                    { name: 'Кампари Биттер, Италия', en: 'Campari Bitter, Italy', desc: '40 мл', price: '690 ₽' },
+                    { name: 'Бейлис, Ирландия', en: 'Baileys, Ireland', desc: '40 мл', price: '650 ₽' },
+                    { name: 'Амаретто, Италия', en: 'Amaretto, Italy', desc: '40 мл', price: '550 ₽' },
+                    { name: 'Куантро, Франция', en: 'Cointreau, France', desc: '40 мл', price: '650 ₽' },
+                    { name: 'Самбука, Италия', en: 'Sambuca, Italy', desc: '40 мл', price: '540 ₽' },
+                    { name: 'Ягермайстер, Германия', en: 'Jagermeister, Germany', desc: '40 мл', price: '690 ₽' }
+                ]
+            },
+            {
+                id: 'tequila',
+                title: 'Текила / Tequila',
+                icon: '🥃',
+                items: [
+                    { name: 'Ольмека Бланко, Мексика', en: 'Olmeca Blanco, Mexico', desc: '40 мл', price: '790 ₽' },
+                    { name: 'Ольмека Голд, Мексика', en: 'Olmeca Gold, Mexico', desc: '40 мл', price: '850 ₽' },
+                    { name: 'Эсполон Бланко, Мексика', en: 'Espolon Blanco, Mexico', desc: '40 мл', price: '1 090 ₽' }
+                ]
+            },
+            {
+                id: 'rum',
+                title: 'Ром / Rum',
+                icon: '🥃',
+                items: [
+                    { name: 'Оакхарт Ориджинал, Италия', en: 'Oakheart original, Italy', desc: '40 мл', price: '490 ₽' },
+                    { name: 'Такамака белый, Сейшелы', en: 'Takamaka White, Seychelles', desc: '40 мл', price: '590 ₽' }
+                ]
+            },
+            {
+                id: 'gin',
+                title: 'Джин / Gin',
+                icon: '🥃',
+                items: [
+                    { name: 'Хопперс Ориджинал Драй, Россия', en: 'Hoppers Original Dry, Russia', desc: '40 мл', price: '420 ₽' },
+                    { name: 'Бомбей Сапфир, Великобритания', en: 'Bombay Sapphire, Great Britain', desc: '40 мл', price: '850 ₽' },
+                    { name: 'Року, Япония', en: 'Roku, Japan', desc: '40 мл', price: '1 050 ₽' },
+                    { name: 'Ботанист, Великобритания', en: 'Botanist, Great Britain', desc: '40 мл', price: '1 190 ₽' },
+                    { name: 'Сипсмит Лондон Драй, Великобритания', en: 'Sipsmith London Dry, Great Britain', desc: '40 мл', price: '950 ₽' }
+                ]
+            },
+            {
+                id: 'porto',
+                title: 'Портвейн / Porto',
+                icon: '🍷',
+                items: [
+                    { name: 'Портвейн Осборн Тони, Португалия', en: 'Osborne Tawny Porto, Portugal', desc: '40 мл', price: '650 ₽' },
+                    { name: 'Портвейн Осборн Уайт, Португалия', en: 'Osborne White Porto, Portugal', desc: '40 мл', price: '650 ₽' }
+                ]
+            },
+            {
+                id: 'vermouth',
+                title: 'Вермут / Vermouth',
+                icon: '🍷',
+                items: [
+                    { name: 'Вермут Мартини в ассортименте', en: 'Assortment of Martini vermouth', desc: 'бьянко / россо / розато / эсктра драй / фиеро / спирито • 40 мл', price: '390 ₽' }
+                ]
+            },
+            {
+                id: 'beer',
+                title: 'Пиво / Beer',
+                icon: '🍺',
+                items: [
+                    { name: 'ЛАГЕР, светлое нефильтрованное', en: 'LAGER, light non filtered', desc: '400 мл', price: '390 ₽' },
+                    { name: 'ХЕФЕ-ВАЙСБИР, светлое пшеничное нефильтрованное', en: 'WEISS, light non filtered', desc: '400 мл', price: '390 ₽' },
+                    { name: 'ДУНКЕЛЬ, темное ячменное нефильтрованное', en: 'DUNKEL, dark non filtered', desc: '400 мл', price: '390 ₽' },
+                    { name: 'XL ЛАГЕР / ХЕФЕ-ВАЙСБИР / ДУНКЕЛЬ', en: 'XL LAGER / WEISS / DUNKEL', desc: '650 мл', price: '630 ₽' },
+                    { name: 'Стелла Артуа, светлое', en: 'Stella Artois, light', desc: '450 мл', price: '470 ₽' },
+                    { name: 'Сибирская Корона, светлое', en: 'Sibirskaya Corona, light', desc: '450 мл', price: '490 ₽' },
+                    { name: 'Хугарден, светлое нефильтрованное', en: 'Hoegaarden, light non-filtered', desc: '440 мл', price: '490 ₽' },
+                    { name: 'Аббе Брюн, темный эль', en: 'Abbe Brune, dark ale', desc: '330 мл', price: '450 ₽' },
+                    { name: 'Бад, светлое безалкогольное', en: 'Bud, light alcohol free', desc: '330 мл', price: '430 ₽' }
+                ]
+            }
+        ];
+
+        // === ЗАГРУЗКА САЙТА С ЭФФЕКТОМ ===
+        document.addEventListener('DOMContentLoaded', () => {
+            const splash = document.getElementById('splash');
+
+            // Автоматическое скрытие через 2.5 сек
+            setTimeout(() => {
+                splash.classList.add('hidden');
+                initMenu();
+            }, 2500);
+
+            // Или скрыть при клике
+            splash.addEventListener('click', () => {
+                splash.classList.add('hidden');
+                initMenu();
+            });
+        });
+
+        function initMenu() {
+            const navContainer = document.getElementById('categoryNav');
+            const menuContainer = document.getElementById('menuContainer');
+
+            menuData.forEach(section => {
+                const btn = document.createElement('button');
+                btn.textContent = section.title.split(' / ')[0]; // Берем только русское название для кнопки
+                btn.dataset.id = section.id;
+                btn.addEventListener('click', () => toggleSection(section.id));
+                navContainer.appendChild(btn);
+
+                const sectionEl = document.createElement('section');
+                sectionEl.className = 'menu-section';
+                sectionEl.id = section.id;
+                sectionEl.innerHTML = `
+                    <div class="section-header">
+                        <span>${section.icon}</span>
+                        <h2 class="section-title">${section.title}</h2>
+                    </div>
+                    <div class="menu-items">
+                        ${section.items.map(item => `
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <div class="item-name">${item.name}</div>
+                                    <div class="bilingual">${item.en}</div>
+                                    <div class="item-desc">${item.desc}</div>
+                                </div>
+                                <div class="item-price">${item.price}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                menuContainer.appendChild(sectionEl);
+            });
+
+            // Открыть первую секцию
+            if (menuData.length > 0) {
+                const firstId = menuData[0].id;
+                document.querySelector(`#${firstId}`).classList.add('active');
+                document.querySelector(`[data-id="${firstId}"]`).classList.add('active');
+
+                // Анимация элементов внутри
+                setTimeout(() => {
+                    document.querySelectorAll(`#${firstId} .menu-item`).forEach((el, i) => {
+                        setTimeout(() => {
+                            el.style.opacity = '1';
+                            el.style.transform = 'translateY(0)';
+                        }, i * 80);
+                    });
+                }, 300);
+            }
+
+            // Поиск
+            document.getElementById('searchInput').addEventListener('input', (e) => {
+                const term = e.target.value.toLowerCase();
+                let foundAny = false;
+                
+                document.querySelectorAll('.menu-section').forEach(section => {
+                    let sectionHasMatches = false;
+                    
+                    section.querySelectorAll('.menu-item').forEach(item => {
+                        const text = item.textContent.toLowerCase();
+                        if (text.includes(term)) {
+                            item.style.display = 'flex';
+                            sectionHasMatches = true;
+                            foundAny = true;
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                    
+                    // Показываем раздел только если в нем есть совпадения
+                    if (sectionHasMatches) {
+                        section.style.display = 'block';
+                        section.classList.add('active');
+                    } else {
+                        section.style.display = 'none';
+                        section.classList.remove('active');
+                    }
+                });
+
+                // Показываем сообщение если ничего не найдено
+                if (!foundAny && term.length > 0) {
+                    if (!document.getElementById('noResults')) {
+                        const noResults = document.createElement('div');
+                        noResults.id = 'noResults';
+                        noResults.style.textAlign = 'center';
+                        noResults.style.padding = '40px';
+                        noResults.style.color = '#666';
+                        noResults.innerHTML = `По запросу "<strong>${term}</strong>" ничего не найдено`;
+                        menuContainer.appendChild(noResults);
+                    }
+                } else {
+                    const noResults = document.getElementById('noResults');
+                    if (noResults) noResults.remove();
+                }
+            });
+        }
+
+        function toggleSection(id) {
+            document.querySelectorAll('.menu-section').forEach(el => {
+                el.classList.remove('active');
+                el.style.display = 'none';
+            });
+            document.querySelectorAll('.menu-nav button').forEach(btn => btn.classList.remove('active'));
+
+            const section = document.getElementById(id);
+            section.classList.add('active');
+            section.style.display = 'block';
+            document.querySelector(`[data-id="${id}"]`).classList.add('active');
+
+            // Анимация появления элементов
+            setTimeout(() => {
+                const items = section.querySelectorAll('.menu-item');
+                items.forEach((el, i) => {
+                    el.style.opacity = '0';
+                    el.style.transform = 'translateY(10px)';
+                    setTimeout(() => {
+                        el.style.opacity = '1';
+                        el.style.transform = 'translateY(0)';
+                    }, i * 70);
+                });
+            }, 100);
+
+            // Убираем сообщение "нет результатов" если оно есть
+            const noResults = document.getElementById('noResults');
+            if (noResults) noResults.remove();
+        }
+    </script>
+</body>
+</html>
