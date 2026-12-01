@@ -11,7 +11,6 @@ const category = byId('category');
 const tabs = byId('tabs');
 const items = byId('items');
 const detail = byId('detail');
-const featured = menu.find(drink => drink.id === 'menu-014');
 let language = 0;
 let selection = 'all';
 let opener;
@@ -103,7 +102,7 @@ function renderMenu() {
 
 function selectCategory(value) {
   selection = value;
-  category.value = categories[value] ? value : 'all';
+  category.value = categories[value] ? value : '';
   for (const button of tabs.children) {
     button.setAttribute('aria-pressed', String(button.value === value));
   }
@@ -116,6 +115,7 @@ function renderLanguage() {
   for (const node of document.querySelectorAll('[data-ru]')) {
     node.textContent = node.dataset[document.documentElement.lang];
   }
+  byId('navigation').setAttribute('aria-label', translate('Навигация', 'Navigation'));
   const toggle = byId('language');
   toggle.textContent = translate('EN', 'RU');
   toggle.lang = translate('en', 'ru');
@@ -127,8 +127,10 @@ function renderLanguage() {
   byId('close').setAttribute('aria-label', translate('Закрыть', 'Close'));
   category.replaceChildren();
   tabs.replaceChildren();
-  for (const [key, label] of Object.entries({all: groups.all, ...categories})) {
-    category.add(new Option(key === 'all' ? translate('Все категории', 'All categories') : label[language], key));
+  const categoryLabel = new Option(translate('Все категории', 'All categories'), '');
+  category.add(categoryLabel);
+  for (const [key, label] of Object.entries(categories)) {
+    category.add(new Option(label[language], key));
   }
   for (const [key, label] of Object.entries(groups)) {
     const button = element('button', '', label[language]);
@@ -137,7 +139,6 @@ function renderLanguage() {
     button.onclick = () => selectCategory(key);
     tabs.append(button);
   }
-  byId('featured-prices').replaceChildren(prices(featured));
   selectCategory(selection);
 }
 
@@ -146,8 +147,7 @@ byId('language').onclick = () => {
   renderLanguage();
 };
 search.oninput = renderMenu;
-category.onchange = () => selectCategory(category.value);
-byId('featured-drink').onclick = event => openDrink(featured, event.currentTarget);
+category.onchange = () => selectCategory(category.value || 'all');
 byId('close').onclick = () => detail.close();
 detail.addEventListener('close', () => opener?.focus());
 renderLanguage();

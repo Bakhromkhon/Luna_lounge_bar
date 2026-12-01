@@ -12,33 +12,28 @@
 </head>
 <body id="top">
   <header class="topbar">
-    <a class="wordmark" href="#top" aria-label="LUNA Lounge & Bar">LUNA</a>
-    <div class="topbar-actions">
-      <a href="#visit" data-en="Visit" data-ru="Как найти">Как найти</a>
-      <button id="language" type="button" lang="en" aria-label="Switch to English">EN</button>
+    <div class="topbar-inner">
+      <a class="wordmark" href="#top" aria-label="LUNA Lounge & Bar"><span class="brand-moon" aria-hidden="true"></span>LUNA</a>
+      <nav class="topbar-actions" aria-label="Навигация" id="navigation">
+        <a href="#menu" data-en="Menu" data-ru="Меню">Меню</a>
+        <a href="#visit" data-en="Visit" data-ru="Как найти">Как найти</a>
+        <button id="language" type="button" lang="en" aria-label="Switch to English">EN</button>
+      </nav>
     </div>
   </header>
   <main>
     <section class="hero" aria-labelledby="title">
-      <div class="hero-content">
-        <p class="eyebrow" data-en="ST PETERSBURG · OPEN 24 HOURS" data-ru="САНКТ-ПЕТЕРБУРГ · КРУГЛОСУТОЧНО">САНКТ-ПЕТЕРБУРГ · КРУГЛОСУТОЧНО</p>
+      <div class="hero-art" aria-hidden="true"><div class="hero-orbit"></div></div>
+      <div class="hero-content shell">
+        <p class="hero-location"><span aria-hidden="true"></span><span data-en="Open 24 hours · Cosmos Pribaltiyskaya" data-ru="Круглосуточно · Cosmos Прибалтийская">Круглосуточно · Cosmos Прибалтийская</span></p>
         <h1 id="title">LUNA</h1>
         <p class="hero-subtitle">Lounge &amp; Bar</p>
-        <a class="primary" href="#menu" data-en="Open the bar menu" data-ru="Открыть барную карту">Открыть барную карту</a>
-      </div>
-      <div class="hero-image" aria-hidden="true"></div>
-    </section>
-    <section class="spotlight shell" aria-labelledby="featured-name">
-      <div class="spotlight-image" aria-hidden="true"></div>
-      <div class="spotlight-content">
-        <p class="eyebrow" data-en="ITALY · TUSCANY" data-ru="ИТАЛИЯ · ТОСКАНА">ИТАЛИЯ · ТОСКАНА</p>
-        <h2 id="featured-name">Piccini Chianti DOCG</h2>
-        <p data-en="Dry red wine" data-ru="Красное сухое вино">Красное сухое вино</p>
-        <div id="featured-prices"></div>
-        <button id="featured-drink" type="button" aria-haspopup="dialog" data-en="Wine details & story" data-ru="О вине и его истории">О вине и его истории</button>
+        <div class="hero-actions">
+          <a class="primary" href="#menu" data-en="Bar menu" data-ru="Барная карта">Барная карта</a>
+          <a class="secondary" href="#visit" data-en="How to find us" data-ru="Как найти">Как найти</a>
+        </div>
       </div>
     </section>
-    <div class="menu-paper">
     <section class="menu shell" id="menu" aria-labelledby="menu-title">
       <div class="menu-title">
         <h2 id="menu-title" data-en="Bar menu" data-ru="Барная карта">Барная карта</h2>
@@ -49,14 +44,13 @@
           <span class="magnifier" aria-hidden="true"></span>
           <input type="search" id="search" placeholder="Поиск напитка" aria-label="Поиск напитка">
         </label>
-        <select id="category" aria-label="Категория напитков"></select>
+        <div id="tabs" role="group" aria-label="Разделы меню" class="quick-tabs"></div>
+        <div class="category-picker"><select id="category" aria-label="Категория напитков"></select></div>
       </div>
-      <div class="quick-tabs" id="tabs" role="group" aria-label="Разделы меню"></div>
       <p class="sr-only" id="results" role="status"></p>
       <div id="items"></div>
       <noscript>Для просмотра барной карты включите JavaScript.</noscript>
     </section>
-    </div>
   </main>
   <footer class="shell" id="visit">
     <div>
