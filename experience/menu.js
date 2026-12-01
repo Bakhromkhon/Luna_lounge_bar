@@ -63,6 +63,38 @@ function detailSection(parent, title, copy) {
   parent.append(section);
 }
 
+// Calculated by the published Barbook analyzer using uploaded Academy food item 5.
+const caesarTaste = [
+  ['sweet', 'Сладость', 'Sweetness', 2],
+  ['spicy', 'Острота', 'Spiciness', 2],
+  ['salty', 'Солёность', 'Saltiness', 6],
+  ['hearty', 'Сытность', 'Heartiness', 5],
+];
+
+const caesarPairingNotes = {
+  'menu-007': ['Сливочные ноты шардоне хорошо сочетаются с соусом «Цезарь».', 'Chardonnay’s creamy notes complement the Caesar dressing.'],
+  'menu-076': ['Светлый лагер освежает после насыщенного соуса.', 'A crisp lager refreshes the palate after the rich dressing.'],
+};
+
+function renderTasteProfile(visible) {
+  byId('taste-profile').hidden = !visible;
+  const container = byId('taste-meters');
+  container.replaceChildren();
+  if (!visible) return;
+  for (const [style, ru, en, value] of caesarTaste) {
+    const row = element('div', 'taste-meter taste-' + style);
+    const label = element('span', 'taste-label', translate(ru, en));
+    const score = element('span', 'taste-score', value + '/10');
+    const track = element('div', 'taste-track');
+    track.setAttribute('aria-hidden', 'true');
+    const fill = element('span', 'taste-fill');
+    fill.style.setProperty('--taste-level', value / 10);
+    track.append(fill);
+    row.append(label, score, track);
+    container.append(row);
+  }
+}
+
 function openDrink(drink, button) {
   if (!detail.open) opener = button;
   byId('detail-back').hidden = !returnToDish;
@@ -73,6 +105,7 @@ function openDrink(drink, button) {
   detail.classList.toggle('signature-detail', signature);
   byId('signature-summary').hidden = !signature;
   byId('signature-allergens').hidden = !signature;
+  renderTasteProfile(signature);
   const photo = byId('detail-photo');
   const img = photo.querySelector('img');
   const caption = photo.querySelector('figcaption');
@@ -139,7 +172,11 @@ function openDrink(drink, button) {
         const link = element('button', 'pairing-button');
         link.type = 'button';
         link.value = match.id;
-        link.append(element('span', 'pairing-name', match.name[language]), prices(match));
+        const copy = element('span', 'pairing-copy');
+        copy.append(element('span', 'pairing-name', match.name[language]));
+        const note = caesarPairingNotes[match.id];
+        if (note) copy.append(element('span', 'pairing-note', note[language]));
+        link.append(copy, prices(match));
         link.onclick = () => {
           returnToDish = {drink, id: match.id, scrollTop: detail.scrollTop};
           openDrink(match, button);
