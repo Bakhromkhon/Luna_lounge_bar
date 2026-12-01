@@ -1,0 +1,142 @@
+/* One image source and fit rule for beverage rows and detail cards. */
+.product-visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  color: #665b4c;
+  background: #f1eadc;
+}
+.product-visual__image,
+.product-visual__fallback {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.product-visual__image {
+  z-index: 1;
+  display: block;
+  object-fit: contain;
+  object-position: center;
+  background: #f7f2e8;
+}
+.product-visual__fallback {
+  display: grid;
+  place-items: center;
+  padding: 6px;
+  color: #6d5943;
+  background: linear-gradient(145deg, #f3ead9, #e8dcc5);
+  font: 600 .65rem/1.2 system-ui, sans-serif;
+  letter-spacing: .08em;
+  text-align: center;
+  text-transform: uppercase;
+}
+.product-visual.is-fallback[data-category="red"],
+.product-visual.is-fallback[data-category="porto"] {
+  color: #f5eadc;
+  background: linear-gradient(145deg, #55343c, #31252d);
+}
+.product-visual.is-fallback[data-category="beer"],
+.product-visual.is-fallback[data-category="draft"] {
+  color: #44351f;
+  background: linear-gradient(145deg, #f5d69c, #d6aa59);
+}
+.product-visual.is-fallback[data-category="vodka"],
+.product-visual.is-fallback[data-category="gin"],
+.product-visual.is-fallback[data-category="water"],
+.product-visual.is-fallback[data-category="nonalcoholic"] {
+  color: #3e5555;
+  background: linear-gradient(145deg, #e2efea, #b9d1cc);
+}
+.product-visual.is-fallback[data-category="whisky"],
+.product-visual.is-fallback[data-category="singlemalt"],
+.product-visual.is-fallback[data-category="cognac"],
+.product-visual.is-fallback[data-category="rum"] {
+  color: #59412c;
+  background: linear-gradient(145deg, #ecd7b5, #c59c69);
+}
+.product-visual--beverage-row {
+  width: 64px;
+  height: 82px;
+  border: 1px solid #d5c6ae;
+  border-radius: 6px;
+}
+.product-visual--beverage-row .product-visual__fallback { font-size: .58rem; }
+.drink.has-beverage-visual {
+  grid-template-columns: 64px minmax(0, 1fr) max-content 8px;
+  gap: 10px;
+  min-height: 100px;
+}
+.drink.has-beverage-visual .prices { min-width: 106px; }
+.product-visual--detail {
+  width: 100%;
+  height: 245px;
+  background: #f1eadc;
+}
+.product-visual--detail[data-kind="food"] .product-visual__image { object-fit: cover; }
+.product-visual--detail .product-visual__fallback { font-size: .85rem; letter-spacing: .15em; }
+.product-gallery {
+  position: absolute;
+  z-index: 1;
+  inset: 8px;
+  display: grid;
+  grid-template-columns: repeat(var(--product-image-columns, var(--product-image-count, 5)), minmax(0, 1fr));
+  gap: 8px;
+}
+.product-gallery__item {
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  overflow: hidden;
+  border: 1px solid #e0d5c4;
+  border-radius: 6px;
+  background: #f7f2e8;
+}
+.product-gallery__image {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+  object-position: center;
+}
+.product-gallery__label {
+  padding: 4px 2px 3px;
+  color: #564632;
+  font: 600 .65rem/1.2 system-ui, sans-serif;
+  letter-spacing: .04em;
+  text-align: center;
+  text-transform: uppercase;
+}
+@media (max-width: 600px) {
+  .drink.has-beverage-visual {
+    grid-template-columns: 60px minmax(0, 1fr) max-content;
+    gap: 8px;
+    min-height: 96px;
+    padding-inline: 8px;
+  }
+  .product-visual--beverage-row { width: 60px; height: 78px; }
+  .drink.has-beverage-visual .chevron { display: none; }
+  .drink.has-beverage-visual .prices { min-width: 96px; }
+  .product-visual--detail { height: 220px; }
+  .product-gallery { gap: 6px; }
+  .product-gallery__label { font-size: .58rem; }
+}
+@media (max-width: 370px) {
+  .drink.has-beverage-visual { grid-template-columns: 50px minmax(0, 1fr) max-content; gap: 7px; }
+  .product-visual--beverage-row { width: 50px; height: 68px; }
+  .drink.has-beverage-visual .prices { min-width: 90px; }
+  .product-gallery { inset: 6px; gap: 5px; }
+  .product-gallery__item { grid-template-rows: minmax(0, 1fr) auto; }
+  .product-gallery__label { font-size: .56rem; }
+}
+.dish-thumb .product-visual__image { object-fit: cover; }
+.detail-photo .product-visual--detail .product-visual__image {
+  max-height: none;
+  aspect-ratio: auto;
+  object-fit: contain;
+}
+.detail-photo .product-gallery__image { object-fit: contain; }
+.detail-photo .product-visual--detail[data-kind="food"] .product-visual__image { object-fit: cover; }

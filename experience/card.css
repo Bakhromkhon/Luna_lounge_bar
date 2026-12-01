@@ -5,7 +5,8 @@
 .signature-detail .ingredient-list { display: flex; flex-wrap: wrap; gap: 0 .4em; }
 .signature-detail .ingredient-list li { padding: 0; border: 0; background: transparent; color: var(--muted); }
 .signature-detail .ingredient-list li:not(:last-child)::after { content: ','; }
-.pairing-thumb { width: 52px; height: 66px; object-fit: cover; border-radius: 6px; grid-row: span 2; }
+.pairing-thumb { width: 52px; height: 66px; object-fit: contain; background: #fcf8f0; border-radius: 6px; grid-row: span 2; }
+.pairing-thumb--food { object-fit: cover; }
 #detail-pairings .pairing-button:has(.pairing-thumb) { grid-template-columns: 52px minmax(0, 1fr); }
 #detail-pairings .pairing-button:has(.pairing-thumb) .prices { grid-column: 2; justify-self: start; }
 
@@ -44,4 +45,5 @@
 #detail .pairing-button:hover { background: #e3d6c1; }
 #detail .pairing-name { color: #3e3022; }
 #detail .pairing-thumb { object-fit: contain; background: #fcf8f0; }
+#detail .pairing-thumb--food { object-fit: cover; background: #f7f2e8; }
 #detail :focus-visible { outline-color: #976324; }
