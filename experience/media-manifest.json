@@ -1,0 +1,787 @@
+{
+  "menu_version": "2026-12-01",
+  "source": "Бар 2(1).pdf",
+  "status": "editorial_preview",
+  "items": [
+    {
+      "id": "menu-001",
+      "category": "sparkling",
+      "name_ru": "Шато Тамань Селект Блан",
+      "name_en": "Chateau Tamagne Select Blanc",
+      "image": null,
+      "source_page": null,
+      "review_status": "pending_exact_label_and_usage_rights",
+      "search_hint": "Chateau Tamagne Select Blanc bottle official product photography"
+    },
+    {
+      "id": "menu-002",
+      "category": "sparkling",
+      "name_ru": "Просекко Бруни",
+      "name_en": "Prosecco Bruni",
+      "image": null,
+      "source_page": null,
+      "review_status": "pending_exact_label_and_usage_rights",
+      "search_hint": "Prosecco Bruni bottle official product photography"
+    },
+    {
+      "id": "menu-003",
+      "category": "sparkling",
+      "name_ru": "Шато Тамань Селект Розе",
+      "name_en": "Chateau Tamagne Select Rose",
+      "image": null,
+      "source_page": null,
+      "review_status": "pending_exact_label_and_usage_rights",
+      "search_hint": "Chateau Tamagne Select Rose bottle official product photography"
+    },
+    {
+      "id": "menu-004",
+      "category": "sparkling",
+      "name_ru": "Ка дель Чино Просекко DOC",
+      "name_en": "Ca del Cino Prosecco DOC",
+      "image": null,
+      "source_page": null,
+      "review_status": "pending_exact_label_and_usage_rights",
+      "search_hint": "Ca del Cino Prosecco DOC bottle official product photography"
+    },
+    {
+      "id": "menu-005",
+      "category": "sparkling",
+      "name_ru": "Гранд Кюве 1531 Креман де Лиму",
+      "name_en": "Grande Cuvee 1531 Cremant de Limoux",
+      "image": null,
+      "source_page": null,
+      "review_status": "pending_exact_label_and_usage_rights",
+      "search_hint": "Grande Cuvee 1531 Cremant de Limoux bottle official product photography"
+    },
+    {
+      "id": "menu-006",
+      "category": "sparkling",
+      "name_ru": "Шампань Бернар Реми Гран Крю",
+      "name_en": "Champagne Bernard Remy Grand Cru",
+      "image": null,
+      "source_page": null,
+      "review_status": "pending_exact_label_and_usage_rights",
+      "search_hint": "Champagne Bernard Remy Grand Cru bottle official product photography"
+    },
+    {
+      "id": "menu-007",
+      "category": "white",
+      "name_ru": "Шато Тамань Селект Шардоне",
+      "name_en": "Chateau Tamagne Select Chardonnay",
+      "image": null,
+      "source_page": null,
+      "review_status": "pending_exact_label_and_usage_rights",
+      "search_hint": "Chateau Tamagne Select Chardonnay bottle official product photography"
+    },
+    {
+      "id": "menu-008",
+      "category": "white",
+      "name_ru": "Альма Романа Пино Гриджо",
+      "name_en": "Alma Romana Pinot Grigio",
+      "image": null,
+      "source_page": null,
+      "review_status": "pending_exact_label_and_usage_rights",
+      "search_hint": "Alma Romana Pinot Grigio bottle official product photography"
+    },
+    {
+      "id": "menu-009",
+      "category": "white",
+      "name_ru": "Авторское Кокур Массандра",
+      "name_en": "Avtorskoe Kokur Massandra",
+      "image": null,
+      "source_page": null,
+      "review_status": "pending_exact_label_and_usage_rights",
+      "search_hint": "Avtorskoe Kokur Massandra bottle official product photography"
+    },
+    {
+      "id": "menu-010",
+      "category": "white",
+      "name_ru": "Рислинг Шмитт Зене",
+      "name_en": "Riesling Schmitt Sohne",
+      "image": null,
+      "source_page": null,
+      "review_status": "pending_exact_label_and_usage_rights",
+      "search_hint": "Riesling Schmitt Sohne bottle official product photography"
+    },
+    {
+      "id": "menu-011",
+      "category": "white",
+      "name_ru": "Мисти Клифф Совиньон Блан",
+      "name_en": "Misty Cliff Sauvignon Blanc",
+      "image": null,
+      "source_page": null,
+      "review_status": "pending_exact_label_and_usage_rights",
+      "search_hint": "Misty Cliff Sauvignon Blanc bottle official product photography"
+    },
+    {
+      "id": "menu-012",
+      "category": "white",
+      "name_ru": "Ондейш Винью Верде",
+      "name_en": "Ondevais Vinho Verde",
+      "image": null,
+      "source_page": null,
+      "review_status": "pending_exact_label_and_usage_rights",
+      "search_hint": "Ondevais Vinho Verde bottle official product photography"
+    },
+    {
+      "id": "menu-013",
+      "category": "red",
+      "name_ru": "Каберне Совиньон Севре",
+      "name_en": "Cabernet Sauvignon Sevre",
+      "image": null,
+      "source_page": null,
+      "review_status": "pending_exact_label_and_usage_rights",
+      "search_hint": "Cabernet Sauvignon Sevre bottle official product photography"
+    },
+    {
+      "id": "menu-014",
+      "category": "red",
+      "name_ru": "Пиччини Кьянти DOCG",
+      "name_en": "Piccini Chianti DOCG",
+      "image": null,
+      "source_page": "https://www.piccini1882.it/en/our-companies/piccini-wines/",
+      "review_status": "pending_exact_label_and_usage_rights",
+      "search_hint": "Piccini Chianti DOCG bottle official product photography"
+    },
+    {
+      "id": "menu-015",
+      "category": "red",
+      "name_ru": "Риоха Крианса Лопес де Аро",
+      "name_en": "Rioja Crianza Hacienda Lopez de Haro",
+      "image": null,
+      "source_page": null,
+      "review_status": "pending_exact_label_and_usage_rights",
+      "search_hint": "Rioja Crianza Hacienda Lopez de Haro bottle official product photography"
+    },
+    {
+      "id": "menu-016",
+      "category": "red",
+      "name_ru": "Дарлинг Ривер Шираз",
+      "name_en": "Darling River Shiraz",
+      "image": null,
+      "source_page": null,
+      "review_status": "pending_exact_label_and_usage_rights",
+      "search_hint": "Darling River Shiraz bottle official product photography"
+    },
+    {
+      "id": "menu-017",
+      "category": "rose",
+      "name_ru": "Пино Гриджо Розе",
+      "name_en": "Pinot Grigio Rose",
+      "image": null,
+      "source_page": null,
+      "review_status": "pending_exact_label_and_usage_rights",
+      "search_hint": "Pinot Grigio Rose bottle official product photography"
+    },
+    {
+      "id": "menu-018",
+      "category": "nonalcoholic",
+      "name_ru": "Винья Альбали Уайт",
+      "name_en": "Vina Albali White",
+      "image": null,
+      "source_page": null,
+      "review_status": "pending_exact_label_and_usage_rights",
+      "search_hint": "Vina Albali White bottle official product photography"
+    },
+    {
+      "id": "menu-019",
+      "category": "nonalcoholic",
+      "name_ru": "Винья Альбали Каберне Темпранильо",
+      "name_en": "Vina Albali Cabernet Tempranillo",
+      "image": null,
+      "source_page": null,
+      "review_status": "pending_exact_label_and_usage_rights",
+      "search_hint": "Vina Albali Cabernet Tempranillo bottle official product photography"
+    },
+    {
+      "id": "menu-020",
+      "category": "nonalcoholic",
+      "name_ru": "Клаус Лангхофф",
+      "name_en": "Klaus Langhoff Rotwein",
+      "image": null,
+      "source_page": null,
+      "review_status": "pending_exact_label_and_usage_rights",
+      "search_hint": "Klaus Langhoff Rotwein bottle official product photography"
+    },
+    {
+      "id": "menu-021",
+      "category": "porto",
+      "name_ru": "Доус Файн Руби",
+      "name_en": "Dow's Fine Ruby",
+      "image": null,
+      "source_page": null,
+      "review_status": "pending_exact_label_and_usage_rights",
+      "search_hint": "Dow's Fine Ruby bottle official product photography"
+    },
+    {
+      "id": "menu-022",
+      "category": "porto",
+      "name_ru": "Доус Файн Уайт",
+      "name_en": "Dow's Fine White",
+      "image": null,
+      "source_page": null,
+      "review_status": "pending_exact_label_and_usage_rights",
+      "search_hint": "Dow's Fine White bottle official product photography"
+    },
+    {
+      "id": "menu-023",
+      "category": "cognac",
+      "name_ru": "Курвуазье VS",
+      "name_en": "Courvoisier VS",
+      "image": null,
+      "source_page": null,
+      "review_status": "pending_exact_label_and_usage_rights",
+      "search_hint": "Courvoisier VS bottle official product photography"
+    },
+    {
+      "id": "menu-024",
+      "category": "cognac",
+      "name_ru": "Курвуазье VSOP",
+      "name_en": "Courvoisier VSOP",
+      "image": null,
+      "source_page": null,
+      "review_status": "pending_exact_label_and_usage_rights",
+      "search_hint": "Courvoisier VSOP bottle official product photography"
+    },
+    {
+      "id": "menu-025",
+      "category": "cognac",
+      "name_ru": "Курвуазье XO",
+      "name_en": "Courvoisier XO",
+      "image": null,
+      "source_page": null,
+      "review_status": "pending_exact_label_and_usage_rights",
+      "search_hint": "Courvoisier XO bottle official product photography"
+    },
+    {
+      "id": "menu-026",
+      "category": "cognac",
+      "name_ru": "Мартель VS",
+      "name_en": "Martell VS",
+      "image": null,
+      "source_page": null,
+      "review_status": "pending_exact_label_and_usage_rights",
+      "search_hint": "Martell VS bottle official product photography"
+    },
+    {
+      "id": "menu-027",
+      "category": "cognac",
+      "name_ru": "Мартель VSOP",
+      "name_en": "Martell VSOP",
+      "image": null,
+      "source_page": null,
+      "review_status": "pending_exact_label_and_usage_rights",
+      "search_hint": "Martell VSOP bottle official product photography"
+    },
+    {
+      "id": "menu-028",
+      "category": "cognac",
+      "name_ru": "Мезон Готье VS",
+      "name_en": "Maison Gautier VS",
+      "image": null,
+      "source_page": null,
+      "review_status": "pending_exact_label_and_usage_rights",
+      "search_hint": "Maison Gautier VS bottle official product photography"
+    },
+    {
+      "id": "menu-029",
+      "category": "cognac",
+      "name_ru": "Мезон Готье VSOP",
+      "name_en": "Maison Gautier VSOP",
+      "image": null,
+      "source_page": null,
+      "review_status": "pending_exact_label_and_usage_rights",
+      "search_hint": "Maison Gautier VSOP bottle official product photography"
+    },
+    {
+      "id": "menu-030",
+      "category": "cognac",
+      "name_ru": "Арарат 5*",
+      "name_en": "Ararat 5*",
+      "image": null,
+      "source_page": null,
+      "review_status": "pending_exact_label_and_usage_rights",
+      "search_hint": "Ararat 5* bottle official product photography"
+    },
+    {
+      "id": "menu-031",
+      "category": "cognac",
+      "name_ru": "Арарат Ахтамар 10 лет",
+      "name_en": "Ararat Akhtamar 10 years",
+      "image": null,
+      "source_page": null,
+      "review_status": "pending_exact_label_and_usage_rights",
+      "search_hint": "Ararat Akhtamar 10 years bottle official product photography"
+    },
+    {
+      "id": "menu-032",
+      "category": "singlemalt",
+      "name_ru": "Бушмилс Сингл Молт 10 лет",
+      "name_en": "Bushmills Single Malt Aged 10 Years",
+      "image": null,
+      "source_page": "https://www.bushmills.eu/whiskeys/10-year/",
+      "review_status": "pending_exact_label_and_usage_rights",
+      "search_hint": "Bushmills Single Malt Aged 10 Years bottle official product photography"
+    },
+    {
+      "id": "menu-033",
+      "category": "singlemalt",
+      "name_ru": "Глен Море Каберне Каск Финиш",
+      "name_en": "Glen Moray Cabernet Cask Finish",
+      "image": null,
+      "source_page": null,
+      "review_status": "pending_exact_label_and_usage_rights",
+      "search_hint": "Glen Moray Cabernet Cask Finish bottle official product photography"
+    },
+    {
+      "id": "menu-034",
+      "category": "singlemalt",
+      "name_ru": "Глен Море Сингл Молт 12 лет",
+      "name_en": "Glen Moray Single Malt 12 years",
+      "image": null,
+      "source_page": null,
+      "review_status": "pending_exact_label_and_usage_rights",
+      "search_hint": "Glen Moray Single Malt 12 years bottle official product photography"
+    },
+    {
+      "id": "menu-035",
+      "category": "whisky",
+      "name_ru": "Хайлэнд Кэттл Блендед",
+      "name_en": "Highland Cattle Blended",
+      "image": null,
+      "source_page": null,
+      "review_status": "pending_exact_label_and_usage_rights",
+      "search_hint": "Highland Cattle Blended bottle official product photography"
+    },
+    {
+      "id": "menu-036",
+      "category": "whisky",
+      "name_ru": "Джемисон",
+      "name_en": "Jameson",
+      "image": null,
+      "source_page": null,
+      "review_status": "pending_exact_label_and_usage_rights",
+      "search_hint": "Jameson bottle official product photography"
+    },
+    {
+      "id": "menu-037",
+      "category": "whisky",
+      "name_ru": "Дюарс Уайт Лейбл",
+      "name_en": "Dewar's White Label",
+      "image": null,
+      "source_page": null,
+      "review_status": "pending_exact_label_and_usage_rights",
+      "search_hint": "Dewar's White Label bottle official product photography"
+    },
+    {
+      "id": "menu-038",
+      "category": "whisky",
+      "name_ru": "Дюарс 12 лет Специал Резерв",
+      "name_en": "Dewar's 12 Special Reserve",
+      "image": null,
+      "source_page": null,
+      "review_status": "pending_exact_label_and_usage_rights",
+      "search_hint": "Dewar's 12 Special Reserve bottle official product photography"
+    },
+    {
+      "id": "menu-039",
+      "category": "whisky",
+      "name_ru": "Мейкер’с Марк",
+      "name_en": "Maker's Mark",
+      "image": null,
+      "source_page": null,
+      "review_status": "pending_exact_label_and_usage_rights",
+      "search_hint": "Maker's Mark bottle official product photography"
+    },
+    {
+      "id": "menu-040",
+      "category": "whisky",
+      "name_ru": "Тилинг Смол Бэтч",
+      "name_en": "Teeling Small Batch",
+      "image": null,
+      "source_page": null,
+      "review_status": "pending_exact_label_and_usage_rights",
+      "search_hint": "Teeling Small Batch bottle official product photography"
+    },
+    {
+      "id": "menu-041",
+      "category": "whisky",
+      "name_ru": "Бушмилс Зе Ориджинал Бленд",
+      "name_en": "Bushmills The Original Blend",
+      "image": null,
+      "source_page": "https://bushmills.com/",
+      "review_status": "pending_exact_label_and_usage_rights",
+      "search_hint": "Bushmills The Original Blend bottle official product photography"
+    },
+    {
+      "id": "menu-042",
+      "category": "whisky",
+      "name_ru": "Джек Дениел’с Олд №7",
+      "name_en": "Jack Daniel's Old No. 7",
+      "image": null,
+      "source_page": null,
+      "review_status": "pending_exact_label_and_usage_rights",
+      "search_hint": "Jack Daniel's Old No. 7 bottle official product photography"
+    },
+    {
+      "id": "menu-043",
+      "category": "whisky",
+      "name_ru": "Джим Бим",
+      "name_en": "Jim Beam",
+      "image": null,
+      "source_page": null,
+      "review_status": "pending_exact_label_and_usage_rights",
+      "search_hint": "Jim Beam bottle official product photography"
+    },
+    {
+      "id": "menu-044",
+      "category": "whisky",
+      "name_ru": "Вильям Лоусон’с",
+      "name_en": "William Lawson's",
+      "image": null,
+      "source_page": null,
+      "review_status": "pending_exact_label_and_usage_rights",
+      "search_hint": "William Lawson's bottle official product photography"
+    },
+    {
+      "id": "menu-045",
+      "category": "vodka",
+      "name_ru": "Ладога",
+      "name_en": "Ladoga",
+      "image": null,
+      "source_page": null,
+      "review_status": "pending_exact_label_and_usage_rights",
+      "search_hint": "Ladoga bottle official product photography"
+    },
+    {
+      "id": "menu-046",
+      "category": "vodka",
+      "name_ru": "Царская Оригинальная",
+      "name_en": "Czar's Original",
+      "image": null,
+      "source_page": null,
+      "review_status": "pending_exact_label_and_usage_rights",
+      "search_hint": "Czar's Original bottle official product photography"
+    },
+    {
+      "id": "menu-047",
+      "category": "vodka",
+      "name_ru": "Белуга Нобл",
+      "name_en": "Beluga Noble",
+      "image": null,
+      "source_page": null,
+      "review_status": "pending_exact_label_and_usage_rights",
+      "search_hint": "Beluga Noble bottle official product photography"
+    },
+    {
+      "id": "menu-048",
+      "category": "vodka",
+      "name_ru": "Белуга Золотая Линия",
+      "name_en": "Beluga Gold Line",
+      "image": null,
+      "source_page": null,
+      "review_status": "pending_exact_label_and_usage_rights",
+      "search_hint": "Beluga Gold Line bottle official product photography"
+    },
+    {
+      "id": "menu-049",
+      "category": "vodka",
+      "name_ru": "Грей Гуз",
+      "name_en": "Grey Goose",
+      "image": null,
+      "source_page": null,
+      "review_status": "pending_exact_label_and_usage_rights",
+      "search_hint": "Grey Goose bottle official product photography"
+    },
+    {
+      "id": "menu-050",
+      "category": "vodka",
+      "name_ru": "Онегин",
+      "name_en": "Onegin",
+      "image": null,
+      "source_page": null,
+      "review_status": "pending_exact_label_and_usage_rights",
+      "search_hint": "Onegin bottle official product photography"
+    },
+    {
+      "id": "menu-051",
+      "category": "vodka",
+      "name_ru": "Чайковский",
+      "name_en": "Tchaikovsky",
+      "image": null,
+      "source_page": null,
+      "review_status": "pending_exact_label_and_usage_rights",
+      "search_hint": "Tchaikovsky bottle official product photography"
+    },
+    {
+      "id": "menu-052",
+      "category": "gin",
+      "name_ru": "Хопперс Ориджинал Драй",
+      "name_en": "Hoppers Original Dry",
+      "image": null,
+      "source_page": null,
+      "review_status": "pending_exact_label_and_usage_rights",
+      "search_hint": "Hoppers Original Dry bottle official product photography"
+    },
+    {
+      "id": "menu-053",
+      "category": "gin",
+      "name_ru": "Бомбей Сапфир",
+      "name_en": "Bombay Sapphire",
+      "image": null,
+      "source_page": null,
+      "review_status": "pending_exact_label_and_usage_rights",
+      "search_hint": "Bombay Sapphire bottle official product photography"
+    },
+    {
+      "id": "menu-054",
+      "category": "gin",
+      "name_ru": "Босфорд",
+      "name_en": "Bosford",
+      "image": null,
+      "source_page": null,
+      "review_status": "pending_exact_label_and_usage_rights",
+      "search_hint": "Bosford bottle official product photography"
+    },
+    {
+      "id": "menu-055",
+      "category": "rum",
+      "name_ru": "Оакхарт Ориджинал",
+      "name_en": "Oakheart Original",
+      "image": null,
+      "source_page": null,
+      "review_status": "pending_exact_label_and_usage_rights",
+      "search_hint": "Oakheart Original bottle official product photography"
+    },
+    {
+      "id": "menu-056",
+      "category": "rum",
+      "name_ru": "Вьехо де Кальдас 3 года",
+      "name_en": "Viejo de Caldas Tradicional 3 years",
+      "image": null,
+      "source_page": null,
+      "review_status": "pending_exact_label_and_usage_rights",
+      "search_hint": "Viejo de Caldas Tradicional 3 years bottle official product photography"
+    },
+    {
+      "id": "menu-057",
+      "category": "rum",
+      "name_ru": "Кул Скелетон белый",
+      "name_en": "Cool Skeleton",
+      "image": null,
+      "source_page": null,
+      "review_status": "pending_exact_label_and_usage_rights",
+      "search_hint": "Cool Skeleton bottle official product photography"
+    },
+    {
+      "id": "menu-058",
+      "category": "tequila",
+      "name_ru": "Ла Павеса Плата",
+      "name_en": "La Pavesa Plata",
+      "image": null,
+      "source_page": null,
+      "review_status": "pending_exact_label_and_usage_rights",
+      "search_hint": "La Pavesa Plata bottle official product photography"
+    },
+    {
+      "id": "menu-059",
+      "category": "tequila",
+      "name_ru": "Ольмека Бланко",
+      "name_en": "Olmeca Blanco",
+      "image": null,
+      "source_page": null,
+      "review_status": "pending_exact_label_and_usage_rights",
+      "search_hint": "Olmeca Blanco bottle official product photography"
+    },
+    {
+      "id": "menu-060",
+      "category": "tequila",
+      "name_ru": "Ранчо Алегре Репосадо",
+      "name_en": "Rancho Alegre Reposado",
+      "image": null,
+      "source_page": null,
+      "review_status": "pending_exact_label_and_usage_rights",
+      "search_hint": "Rancho Alegre Reposado bottle official product photography"
+    },
+    {
+      "id": "menu-061",
+      "category": "shot",
+      "name_ru": "Егермайстер",
+      "name_en": "Jagermeister",
+      "image": null,
+      "source_page": null,
+      "review_status": "pending_exact_label_and_usage_rights",
+      "search_hint": "Jagermeister bottle official product photography"
+    },
+    {
+      "id": "menu-062",
+      "category": "liqueur",
+      "name_ru": "Лимончелло",
+      "name_en": "Limoncello",
+      "image": null,
+      "source_page": null,
+      "review_status": "pending_exact_label_and_usage_rights",
+      "search_hint": "Limoncello bottle official product photography"
+    },
+    {
+      "id": "menu-063",
+      "category": "liqueur",
+      "name_ru": "Апероль",
+      "name_en": "Aperol",
+      "image": null,
+      "source_page": null,
+      "review_status": "pending_exact_label_and_usage_rights",
+      "search_hint": "Aperol bottle official product photography"
+    },
+    {
+      "id": "menu-064",
+      "category": "liqueur",
+      "name_ru": "Амаретто",
+      "name_en": "Amaretto",
+      "image": null,
+      "source_page": null,
+      "review_status": "pending_exact_label_and_usage_rights",
+      "search_hint": "Amaretto bottle official product photography"
+    },
+    {
+      "id": "menu-065",
+      "category": "liqueur",
+      "name_ru": "Болс Кофе",
+      "name_en": "Bols Coffee",
+      "image": null,
+      "source_page": null,
+      "review_status": "pending_exact_label_and_usage_rights",
+      "search_hint": "Bols Coffee bottle official product photography"
+    },
+    {
+      "id": "menu-066",
+      "category": "liqueur",
+      "name_ru": "Кампари Биттер",
+      "name_en": "Campari Bitter",
+      "image": null,
+      "source_page": null,
+      "review_status": "pending_exact_label_and_usage_rights",
+      "search_hint": "Campari Bitter bottle official product photography"
+    },
+    {
+      "id": "menu-067",
+      "category": "liqueur",
+      "name_ru": "Куантро",
+      "name_en": "Cointreau",
+      "image": null,
+      "source_page": null,
+      "review_status": "pending_exact_label_and_usage_rights",
+      "search_hint": "Cointreau bottle official product photography"
+    },
+    {
+      "id": "menu-068",
+      "category": "liqueur",
+      "name_ru": "Самбука",
+      "name_en": "Sambuca",
+      "image": null,
+      "source_page": null,
+      "review_status": "pending_exact_label_and_usage_rights",
+      "search_hint": "Sambuca bottle official product photography"
+    },
+    {
+      "id": "menu-069",
+      "category": "vermouth",
+      "name_ru": "Вермут Мартини в ассортименте",
+      "name_en": "Assortment of Martini vermouth",
+      "image": null,
+      "source_page": null,
+      "review_status": "pending_exact_label_and_usage_rights",
+      "search_hint": "Assortment of Martini vermouth bottle official product photography"
+    },
+    {
+      "id": "menu-070",
+      "category": "draft",
+      "name_ru": "Лагер",
+      "name_en": "Lager",
+      "image": null,
+      "source_page": null,
+      "review_status": "pending_exact_label_and_usage_rights",
+      "search_hint": "Lager bottle official product photography"
+    },
+    {
+      "id": "menu-071",
+      "category": "draft",
+      "name_ru": "Хефе-Вайсбир",
+      "name_en": "Weiss",
+      "image": null,
+      "source_page": null,
+      "review_status": "pending_exact_label_and_usage_rights",
+      "search_hint": "Weiss bottle official product photography"
+    },
+    {
+      "id": "menu-072",
+      "category": "draft",
+      "name_ru": "Дункель",
+      "name_en": "Dunkel",
+      "image": null,
+      "source_page": null,
+      "review_status": "pending_exact_label_and_usage_rights",
+      "search_hint": "Dunkel bottle official product photography"
+    },
+    {
+      "id": "menu-073",
+      "category": "draft",
+      "name_ru": "Пивная башня",
+      "name_en": "Beer tower",
+      "image": null,
+      "source_page": null,
+      "review_status": "pending_exact_label_and_usage_rights",
+      "search_hint": "Beer tower bottle official product photography"
+    },
+    {
+      "id": "menu-074",
+      "category": "beer",
+      "name_ru": "Сибирская Корона",
+      "name_en": "Sibirskaya Corona",
+      "image": null,
+      "source_page": null,
+      "review_status": "pending_exact_label_and_usage_rights",
+      "search_hint": "Sibirskaya Corona bottle official product photography"
+    },
+    {
+      "id": "menu-075",
+      "category": "beer",
+      "name_ru": "Хугарден",
+      "name_en": "Hoegaarden",
+      "image": null,
+      "source_page": null,
+      "review_status": "pending_exact_label_and_usage_rights",
+      "search_hint": "Hoegaarden bottle official product photography"
+    },
+    {
+      "id": "menu-076",
+      "category": "beer",
+      "name_ru": "Стелла Артуа",
+      "name_en": "Stella Artois",
+      "image": null,
+      "source_page": null,
+      "review_status": "pending_exact_label_and_usage_rights",
+      "search_hint": "Stella Artois bottle official product photography"
+    },
+    {
+      "id": "menu-077",
+      "category": "beer",
+      "name_ru": "Аббе Брюн",
+      "name_en": "Abbe Brune",
+      "image": null,
+      "source_page": null,
+      "review_status": "pending_exact_label_and_usage_rights",
+      "search_hint": "Abbe Brune bottle official product photography"
+    },
+    {
+      "id": "menu-078",
+      "category": "beer",
+      "name_ru": "Бад безалкогольное",
+      "name_en": "Bud alcohol free",
+      "image": null,
+      "source_page": null,
+      "review_status": "pending_exact_label_and_usage_rights",
+      "search_hint": "Bud alcohol free bottle official product photography"
+    }
+  ]
+}
