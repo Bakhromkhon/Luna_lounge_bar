@@ -11,10 +11,19 @@
       const title = button.querySelector('.drink-name');
       const dish = dishByName.get(title.textContent);
       if (!dish || mode !== 'kitchen') continue;
+      if (mode !== 'kitchen') continue;
       const ingredients = academyContent[dish.id]?.ingredients?.[language];
-      if (!ingredients) continue;
-      const words = ingredients.split(', ').slice(0, 3).join(' · ');
-      title.after(element('span', 'dish-preview', words));
+      if (ingredients && !button.querySelector('.dish-preview')) {
+        const words = ingredients.split(', ').slice(0, 3).join(' · ');
+        title.after(element('span', 'dish-preview', words));
+      }
+      const pairings = kitchenPairings[dish.id];
+      if (pairings?.length && !button.querySelector('.pair-preview')) {
+        title.after(element('span', 'pair-preview', translate(
+          'Подходит напитков: ' + pairings.length,
+          pairings.length + ' drink pairings',
+        )));
+      }
     }
     const empty = list.querySelector('.empty');
     if (!empty || list.querySelector('.reset-search')) return;

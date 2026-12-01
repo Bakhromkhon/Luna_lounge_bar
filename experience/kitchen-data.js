@@ -103,14 +103,131 @@ const kitchenStories = {
   },
 };
 
-// Academy pairings matched to drinks present in the December bar menu.
+// Curated guest suggestions based on each dish's listed ingredients and drink style.
 const kitchenPairings = {
-  'chicken-caesar': ['menu-007', 'menu-076'],
-  'club-sandwich': ['menu-076'],
-  'fish-chips': ['menu-008', 'menu-071'],
-  'shrimp-fettuccine': ['menu-075'],
-  'cream-fusilli': ['menu-007', 'menu-074'],
-  margherita: ['menu-070'],
-  'beer-platter-xl': ['menu-070', 'menu-072', 'menu-071'],
-  fries: ['menu-076', 'menu-078'],
+  'greek-salad': [
+    {id: 'menu-002', note: ['Игристое освежает после солёной феты и поддерживает свежесть овощей.', 'Bubbles refresh the palate after feta and keep the vegetables bright.']},
+    {id: 'menu-008', note: ['Сухое пино гриджо поддерживает лёгкость салата и не перебивает фету.', 'Dry Pinot Grigio keeps the salad light without overpowering the feta.']},
+  ],
+  'shrimp-caesar': [
+    {id: 'menu-008', note: ['Свежий сухой стиль пино гриджо хорошо подходит к креветкам и хрустящему романо.', 'Pinot Grigio’s fresh, dry style suits the prawns and crisp romaine.']},
+    {id: 'menu-005', note: ['Тонкие пузырьки кремана освежают после сливочного соуса и пармезана.', 'Fine Crémant bubbles refresh after the creamy dressing and Parmesan.']},
+  ],
+  'chicken-caesar': [
+    {id: 'menu-007', note: ['Мягкий шардоне поддерживает курицу и сливочную основу соуса «Цезарь».', 'Soft Chardonnay complements the chicken and creamy Caesar dressing.']},
+    {id: 'menu-076', note: ['Лёгкая горчинка лагера освежает после соуса и солёного пармезана.', 'A gentle lager bitterness refreshes after the dressing and salty Parmesan.']},
+  ],
+  herring: [
+    {id: 'menu-070', note: ['Светлый лагер освежает после солёной сельди и жареного картофеля.', 'Light lager refreshes after the salty herring and fried potatoes.']},
+    {id: 'menu-078', note: ['Безалкогольный лагер сохраняет лёгкое, освежающее сочетание.', 'Alcohol-free lager keeps the pairing light and refreshing.']},
+  ],
+  'beef-tartare': [
+    {id: 'menu-014', note: ['Кьянти с ярким характером поддерживает насыщенный вкус говядины.', 'Chianti’s vivid character stands up to the rich beef.']},
+    {id: 'menu-013', note: ['Каберне добавляет плотности к нежной говядине и пряным добавкам тартара.', 'Cabernet adds structure to tender beef and the tartare’s seasoning.']},
+  ],
+  'cheese-board': [
+    {id: 'menu-021', note: ['Сладковатый руби порт особенно хорошо раскрывается рядом с голубым сыром.', 'Ruby Port’s gentle sweetness works especially well with blue cheese.']},
+    {id: 'menu-005', note: ['Игристый креман освежает между мягкими и выдержанными сырами.', 'Sparkling Crémant refreshes the palate between soft and aged cheeses.']},
+  ],
+  croutons: [
+    {id: 'menu-076', note: ['Светлый лагер освежает после чесночного соуса и хрустящих гренок.', 'Light lager refreshes after the garlic dip and crunchy croutons.']},
+    {id: 'menu-078', note: ['Безалкогольный лагер дополняет закуску лёгким солодовым вкусом.', 'Alcohol-free lager adds a light malty note to the snack.']},
+  ],
+  'onion-rings': [
+    {id: 'menu-071', note: ['Пшеничное пиво с фруктовыми нотами смягчает жареную хрустящую корочку.', 'Fruity wheat beer softens the crisp fried coating.']},
+    {id: 'menu-078', note: ['Лёгкий безалкогольный лагер хорошо освежает после жареного лука.', 'Light alcohol-free lager refreshes after the fried onion.']},
+  ],
+  'cheese-sticks': [
+    {id: 'menu-071', note: ['Пшеничное пиво освежает после тёплой моцареллы и хрустящей корочки.', 'Wheat beer refreshes after warm mozzarella and its crisp coating.']},
+    {id: 'menu-076', note: ['Лёгкая горчинка лагера уравновешивает сливочность моцареллы.', 'A light lager bitterness balances mozzarella’s creaminess.']},
+  ],
+  'squid-rings': [
+    {id: 'menu-071', note: ['Пшеничный профиль хорошо сочетается с нежным кальмаром и кляром.', 'Wheat beer suits the tender squid and its crisp batter.']},
+    {id: 'menu-008', note: ['Сухое пино гриджо поддерживает деликатный вкус кальмара.', 'Dry Pinot Grigio complements the squid’s delicate flavour.']},
+  ],
+  'chicken-strips': [
+    {id: 'menu-076', note: ['Чистый лагер освежает после хрустящей курицы и соуса.', 'Clean lager refreshes after crispy chicken and dip.']},
+    {id: 'menu-078', note: ['Безалкогольный лагер — лёгкая альтернатива к хрустящей курице.', 'Alcohol-free lager is a light option with crispy chicken.']},
+  ],
+  fries: [
+    {id: 'menu-076', note: ['Лёгкая хмелевая горчинка освежает после картофеля и фирменного соуса.', 'A gentle hop bitterness refreshes after the fries and house sauce.']},
+    {id: 'menu-078', note: ['Безалкогольный лагер даёт лёгкое солодовое сопровождение.', 'Alcohol-free lager gives the fries a light malty companion.']},
+  ],
+  'beer-platter': [
+    {id: 'menu-070', note: ['Светлый лагер освежает между солёными и жареными закусками.', 'Light lager refreshes the palate between salty, fried bites.']},
+    {id: 'menu-071', note: ['Пшеничное пиво добавляет фруктовую свежесть к закускам во фритюре.', 'Wheat beer adds fruity freshness to the fried snacks.']},
+  ],
+  'beer-platter-xl': [
+    {id: 'menu-070', note: ['Светлый лагер освежает после насыщенного ассорти и соуса барбекю.', 'Light lager refreshes after the hearty platter and barbecue sauce.']},
+    {id: 'menu-071', note: ['Пшеничное пиво смягчает остроту и поддерживает морские закуски.', 'Wheat beer softens the spice and suits the seafood bites.']},
+    {id: 'menu-072', note: ['Тёмный дункель поддерживает рёбра и насыщенные жареные закуски.', 'Dark Dunkel stands up to the ribs and hearty fried bites.']},
+  ],
+  'club-sandwich': [
+    {id: 'menu-076', note: ['Лагер освежает после сэндвича с картофелем фри.', 'Lager refreshes after the sandwich and fries.']},
+    {id: 'menu-078', note: ['Безалкогольный лагер сохраняет сочетание лёгким.', 'Alcohol-free lager keeps the pairing light.']},
+  ],
+  cheeseburger: [
+    {id: 'menu-072', note: ['Солодовые и карамельные ноты дункеля поддерживают говядину и сыр.', 'Dunkel’s malty, caramel notes complement the beef and cheese.']},
+    {id: 'menu-078', note: ['Лёгкий безалкогольный лагер освежает после сочного бургера.', 'Light alcohol-free lager refreshes after the juicy burger.']},
+  ],
+  'pork-ribs': [
+    {id: 'menu-077', note: ['Карамельные ноты тёмного эля перекликаются с соусом барбекю.', 'Dark ale’s caramel notes echo the barbecue sauce.']},
+    {id: 'menu-072', note: ['Дункель поддерживает запечённые рёбра насыщенным солодовым вкусом.', 'Dunkel’s rich malt complements the roasted ribs.']},
+  ],
+  stroganoff: [
+    {id: 'menu-007', note: ['Мягкий шардоне поддерживает сливочный соус и не спорит с говядиной.', 'Soft Chardonnay complements the creamy sauce without overpowering the beef.']},
+    {id: 'menu-014', note: ['Кьянти добавляет яркий контраст насыщенной говядине.', 'Chianti adds a bright contrast to the rich beef.']},
+  ],
+  'fish-chips': [
+    {id: 'menu-008', note: ['Сухое пино гриджо поддерживает нежную рыбу и хрустящую корочку.', 'Dry Pinot Grigio suits the tender fish and crisp coating.']},
+    {id: 'menu-071', note: ['Пшеничное пиво освежает после рыбы во фритюре и картофеля.', 'Wheat beer refreshes after battered fish and chips.']},
+  ],
+  borscht: [
+    {id: 'menu-070', note: ['Светлый лагер освежает рядом с насыщенным горячим супом.', 'Light lager refreshes alongside the hearty soup.']},
+    {id: 'menu-018', note: ['Безалкогольное игристое добавляет свежесть и подходит для лёгкого сочетания.', 'Alcohol-free sparkling wine adds freshness to a lighter pairing.']},
+  ],
+  'chicken-broth': [
+    {id: 'menu-009', note: ['Сухое белое вино с деликатным характером не перебивает лёгкий бульон.', 'A delicate dry white wine does not overpower the light broth.']},
+    {id: 'leaf-tea', note: ['Чай можно выбрать по вкусу — спокойное безалкогольное сопровождение.', 'Choose a tea to taste for a gentle non-alcoholic pairing.']},
+  ],
+  margherita: [
+    {id: 'menu-070', note: ['Лагер поддерживает томатную основу и освежает после сыра.', 'Lager suits the tomato base and refreshes after the cheese.']},
+    {id: 'menu-012', note: ['Свежий винью верде подчёркивает томаты и не утяжеляет моцареллу.', 'Fresh Vinho Verde highlights the tomatoes without weighing down the mozzarella.']},
+  ],
+  'four-cheeses': [
+    {id: 'menu-010', note: ['Полусухой рислинг уравновешивает солёность и насыщенность сыров.', 'Off-dry Riesling balances the cheeses’ saltiness and richness.']},
+    {id: 'menu-021', note: ['Руби порт особенно выразителен рядом с дор блю.', 'Ruby Port is especially expressive alongside blue cheese.']},
+  ],
+  'chicken-mushroom-pizza': [
+    {id: 'menu-007', note: ['Шардоне поддерживает сливочный соус, курицу и грибы.', 'Chardonnay complements the cream sauce, chicken and mushrooms.']},
+    {id: 'menu-071', note: ['Фруктовые ноты пшеничного пива освежают после сливочной пиццы.', 'Fruity wheat beer refreshes after the creamy pizza.']},
+  ],
+  'bavarian-pizza': [
+    {id: 'menu-072', note: ['Тёмный дункель хорошо подходит к бекону и сытным колбаскам.', 'Dark Dunkel suits the bacon and hearty sausages.']},
+    {id: 'menu-074', note: ['Светлый лагер освежает после бекона, сыра и пряных добавок.', 'Light lager refreshes after the bacon, cheese and seasoning.']},
+  ],
+  arrabbiata: [
+    {id: 'menu-010', note: ['Лёгкая сладость рислинга смягчает остроту томатного соуса.', 'Riesling’s gentle sweetness softens the spicy tomato sauce.']},
+    {id: 'menu-075', note: ['Цитрусовые и пряные ноты пшеничного пива поддерживают томаты и чили.', 'Citrus and spice notes in wheat beer suit the tomato and chilli.']},
+  ],
+  carbonara: [
+    {id: 'menu-007', note: ['Мягкий шардоне поддерживает сливки и солёный бекон.', 'Soft Chardonnay complements the cream and salty bacon.']},
+    {id: 'menu-071', note: ['Пшеничное пиво освежает после сливочного соуса и бекона.', 'Wheat beer refreshes after the creamy sauce and bacon.']},
+  ],
+  'shrimp-fettuccine': [
+    {id: 'menu-075', note: ['Пшеничное пиво с цитрусовой нотой поддерживает креветки и цукини.', 'Citrusy wheat beer suits the prawns and courgette.']},
+    {id: 'menu-008', note: ['Сухое пино гриджо подчёркивает нежный вкус морепродуктов.', 'Dry Pinot Grigio highlights the delicate seafood.']},
+  ],
+  'cream-fusilli': [
+    {id: 'menu-007', note: ['Шардоне поддерживает сливочный соус, курицу и грибы.', 'Chardonnay complements the cream sauce, chicken and mushrooms.']},
+    {id: 'menu-074', note: ['Лёгкий лагер освежает после насыщенной сливочной пасты.', 'Light lager refreshes after the rich creamy pasta.']},
+  ],
+  'gelato-scoop': [
+    {id: 'espresso', note: ['Крепкий эспрессо создаёт классический контраст со сладким джелато.', 'A bold espresso makes a classic contrast with sweet gelato.']},
+    {id: 'menu-065', note: ['Кофейный ликёр поддерживает десерт кофейными нотами.', 'Coffee liqueur echoes the dessert with coffee notes.']},
+  ],
+  'gelato-set': [
+    {id: 'espresso', note: ['Эспрессо оттеняет сладость разных вкусов джелато.', 'Espresso balances the sweetness of assorted gelato.']},
+    {id: 'leaf-tea', note: ['Чай на выбор станет лёгким безалкогольным сопровождением к сету.', 'Tea of your choice is a gentle non-alcoholic companion to the set.']},
+  ],
 };

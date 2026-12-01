@@ -71,3 +71,14 @@
   .menu-title h2 { font-size:1.35rem; }
   .menu-title .menu-modes button { padding-inline:6px; font-size:.85rem; }
 }
+
+.pair-preview { display:block; margin-top:5px; color:var(--accent); font-size:.78rem; letter-spacing:.02em; }
+.pairing-button { min-height:82px; }
+.pairing-note { line-height:1.45; }
+@media (max-width:600px) {
+  .pairing-button { min-height:88px; grid-template-columns:minmax(0,1fr); }
+  .pairing-button:has(.pairing-thumb) { grid-template-columns:48px minmax(0,1fr); }
+  .pairing-button .pairing-thumb { width:48px; height:62px; }
+  .pairing-button .prices { grid-column:2; justify-self:start; }
+  .pairing-button .pairing-more { margin-top:6px; }
+}

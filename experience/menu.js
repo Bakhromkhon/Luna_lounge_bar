@@ -71,10 +71,7 @@ const caesarTaste = [
   ['hearty', 'Сытность', 'Heartiness', 5],
 ];
 
-const caesarPairingNotes = {
-  'menu-007': ['Сливочные ноты шардоне хорошо сочетаются с соусом «Цезарь».', 'Chardonnay’s creamy notes complement the Caesar dressing.'],
-  'menu-076': ['Светлый лагер освежает после насыщенного соуса.', 'A crisp lager refreshes the palate after the rich dressing.'],
-};
+
 
 function renderTasteProfile(visible) {
   byId('taste-profile').hidden = !visible;
@@ -157,22 +154,23 @@ function openDrink(drink, button, returning = false) {
   if (kitchenStory || content?.story) {
     const story = kitchenStory?.text ?? content.story;
     const history = element('details');
-    history.append(element('summary', '', isFood ? translate('О блюде', 'About the dish') : translate('О напитке', 'About the drink')), element('p', '', story[language]));
+    history.append(element('summary', '', isFood ? translate('История блюда', 'Dish story') : translate('История напитка', 'Drink story')), element('p', '', story[language]));
     byId('detail-history').append(history);
   }
   if (kitchenPairings[drink.id]) {
     const pairings = element('ul', 'extra-list pairings');
-    for (const id of kitchenPairings[drink.id]) {
-      const match = menu.find(item => item.id === id);
+    for (const pairing of kitchenPairings[drink.id]) {
+      const match = drinks.find(item => item.id === pairing.id);
+      if (!match) continue;
       const row = element('li');
       const link = element('button', 'pairing-button');
       link.type = 'button';
       link.value = match.id;
+      link.setAttribute('aria-label', match.name[language] + '. ' + pairing.note[language]);
       const copy = element('span', 'pairing-copy');
       copy.append(element('span', 'pairing-name', match.name[language]));
-      const note = signature && caesarPairingNotes[match.id];
-      if (note) copy.append(element('span', 'pairing-note', note[language]));
-      copy.append(element('span', 'pairing-more', translate('О напитке', 'Drink details')));
+      copy.append(element('span', 'pairing-note', pairing.note[language]));
+      copy.append(element('span', 'pairing-more', translate('Открыть карточку напитка', 'Open drink details')));
       const imageUrl = academyContent[match.id]?.image;
       if (imageUrl) {
         const thumb = element('img', 'pairing-thumb');
@@ -199,9 +197,6 @@ function openDrink(drink, button, returning = false) {
       'Ask the bar team for the full ingredients and allergen information.',
     )));
   }
-  const story = byId('story');
-  story.hidden = drink.id !== 'menu-014';
-  story.open = false;
   if (!detail.open) detail.showModal();
 }
 
