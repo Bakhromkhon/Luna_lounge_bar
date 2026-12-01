@@ -193,3 +193,26 @@ details p { margin-bottom: 8px; }
 @media (max-width: 600px) {
   .signature-detail .detail-photo img { aspect-ratio: 1.5; }
 }
+
+.ingredient-list {
+  list-style: none; margin: 10px 0 0; padding: 0;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 7px;
+}
+.ingredient-list li {
+  background: #1d2037; border: 1px solid var(--line); border-radius: 9px;
+  padding: 8px 10px; font-size: .88rem; color: var(--ink);
+}
+.signature-detail .pairings { display: grid; gap: 8px; }
+.signature-detail .pairings li { display: block; padding: 0; border: 0; }
+.pairing-button {
+  background: #1d2037; border: 1px solid var(--line); border-radius: 12px;
+  padding: 12px; width: 100%; text-align: left;
+  display: grid; grid-template-columns: minmax(0, 1fr) max-content; align-items: start; gap: 10px;
+}
+.pairing-button:hover { border-color: var(--accent); background: #252943; }
+.pairing-name { color: var(--accent); font-weight: 650; }
+.detail-back {
+  margin-right: auto; min-height: 48px; background: #222641;
+  border: 1px solid var(--line); padding-inline: 16px; border-radius: 100px;
+}
+.detail-back[hidden] { display: none; }

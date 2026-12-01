@@ -31,6 +31,7 @@ const detail = byId('detail');
 let language = 0;
 let selection = 'all';
 let opener;
+let returnToDish;
 const translate = (ru, en) => language ? en : ru;
 const normalize = text => text.toLowerCase().normalize('NFD')
   .replace(/ё/g, 'е').replace(/\p{M}/gu, '').replace(/[’']/g, '');
@@ -63,7 +64,8 @@ function detailSection(parent, title, copy) {
 }
 
 function openDrink(drink, button) {
-  opener = button;
+  if (!detail.open) opener = button;
+  byId('detail-back').hidden = !returnToDish;
   detail.scrollTop = 0;
   const content = academyContent[drink.id];
   const isFood = drink.category in foodCategories;
@@ -94,7 +96,13 @@ function openDrink(drink, button) {
   const ingredients = content?.ingredients?.[language] || drink.description[language];
   if (ingredients) {
     const title = content?.ingredients || isFood ? translate('Состав', 'Ingredients') : translate('О напитке', 'About the drink');
-    detailSection(sections, title, element('p', '', ingredients));
+    if (signature) {
+      const list = element('ul', 'ingredient-list');
+      for (const ingredient of ingredients.split(', ')) list.append(element('li', '', ingredient));
+      detailSection(sections, title, list);
+    } else {
+      detailSection(sections, title, element('p', '', ingredients));
+    }
   }
   if (drink.options) {
     const options = element('ul', 'option-list');
@@ -127,7 +135,20 @@ function openDrink(drink, button) {
     for (const id of kitchenPairings[drink.id]) {
       const match = menu.find(item => item.id === id);
       const row = element('li');
-      row.append(element('span', '', match.name[language]), prices(match));
+      if (signature) {
+        const link = element('button', 'pairing-button');
+        link.type = 'button';
+        link.value = match.id;
+        link.append(element('span', 'pairing-name', match.name[language]), prices(match));
+        link.onclick = () => {
+          returnToDish = {drink, id: match.id, scrollTop: detail.scrollTop};
+          openDrink(match, button);
+          byId('detail-back').focus({preventScroll: true});
+        };
+        row.append(link);
+      } else {
+        row.append(element('span', '', match.name[language]), prices(match));
+      }
       pairings.append(row);
     }
     detailSection(sections, translate('К блюду', 'Pair with'), pairings);
@@ -141,7 +162,7 @@ function openDrink(drink, button) {
   const story = byId('story');
   story.hidden = drink.id !== 'menu-014';
   story.open = false;
-  detail.showModal();
+  if (!detail.open) detail.showModal();
 }
 
 function drinkRow(drink) {
@@ -269,6 +290,17 @@ byId('allergen-jump').onclick = () => {
   panel.focus({preventScroll: true});
   panel.scrollIntoView({block: 'nearest'});
 };
+byId('detail-back').onclick = () => {
+  const previous = returnToDish;
+  if (!previous) return;
+  returnToDish = undefined;
+  openDrink(previous.drink, opener);
+  detail.scrollTop = previous.scrollTop;
+  [...detail.querySelectorAll('.pairing-button')].find(button => button.value === previous.id)?.focus({preventScroll: true});
+};
 byId('close').onclick = () => detail.close();
-detail.addEventListener('close', () => opener?.focus());
+detail.addEventListener('close', () => {
+  returnToDish = undefined;
+  opener?.focus();
+});
 renderLanguage();
