@@ -154,3 +154,42 @@ details p { margin-bottom: 8px; }
 .pairings li { align-items: start; border-bottom: 1px solid var(--line); padding-block: 9px; }
 .pairings li:last-child { border-bottom: 0; }
 .pairings li > span { min-width: 0; overflow-wrap: anywhere; }
+
+.signature-detail { width: min(calc(100% - 24px), 620px); }
+.signature-detail .detail-toolbar {
+  height: 0; padding: 0;
+  background: transparent;
+}
+.signature-detail .close { position: absolute; top: 10px; right: 12px; background: #101222e8; }
+.signature-detail .detail-photo {
+  margin: 0 0 20px; border: 0; border-radius: 0;
+}
+.signature-detail .detail-photo img { aspect-ratio: 1.75; max-height: 295px; object-position: center 54%; }
+.signature-detail #drink-prices .price {
+  flex-direction: row; align-items: baseline; justify-content: flex-start; gap: 12px;
+  padding: 0; border: 0;
+}
+.signature-detail #drink-prices .price strong { order: -1; font-size: 1.65rem; }
+.signature-detail #drink-prices .price span { font-size: .95rem; }
+.signature-summary {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px;
+  margin-top: 12px; color: var(--muted);
+}
+.signature-summary p { flex: 1 1 200px; }
+.signature-summary button {
+  min-height: 44px; padding: 0 13px; border: 1px solid #76634e; border-radius: 100px;
+  color: #ffe0ad; background: #332a27; font-size: .86rem; font-weight: 650;
+}
+.signature-allergens {
+  margin-top: 10px; padding: 16px; background: #2a242a; border: 1px solid #695444;
+  border-radius: 14px; color: #f0dfc9; scroll-margin-block: 12px;
+}
+.signature-allergens h3 { color: #ffe0ad; font-size: 1.13rem; }
+.signature-allergens p { margin-top: 4px; font-size: .88rem; }
+.signature-allergens .allergen-source { color: #dcc3a9; font-size: .78rem; }
+.allergen-list { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; padding: 0; list-style: none; }
+.allergen-list li { border: 1px solid #76634e; border-radius: 99px; padding: 3px 9px; font-size: .86rem; }
+.signature-summary[hidden], .signature-allergens[hidden] { display: none; }
+@media (max-width: 600px) {
+  .signature-detail .detail-photo img { aspect-ratio: 1.5; }
+}

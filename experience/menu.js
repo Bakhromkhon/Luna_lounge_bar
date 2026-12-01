@@ -67,6 +67,10 @@ function openDrink(drink, button) {
   detail.scrollTop = 0;
   const content = academyContent[drink.id];
   const isFood = drink.category in foodCategories;
+  const signature = drink.id === 'chicken-caesar';
+  detail.classList.toggle('signature-detail', signature);
+  byId('signature-summary').hidden = !signature;
+  byId('signature-allergens').hidden = !signature;
   const photo = byId('detail-photo');
   const img = photo.querySelector('img');
   const caption = photo.querySelector('figcaption');
@@ -128,7 +132,7 @@ function openDrink(drink, button) {
     }
     detailSection(sections, translate('К блюду', 'Pair with'), pairings);
   }
-  if (drink.category in kitchenCategories) {
+  if (!signature && drink.category in kitchenCategories) {
     sections.append(element('p', 'ingredient-note', translate(
       'Полный состав и информацию об аллергенах уточните у команды бара.',
       'Ask the bar team for the full ingredients and allergen information.',
@@ -260,6 +264,11 @@ byId('language').onclick = () => {
 };
 search.oninput = renderMenu;
 category.onchange = () => selectCategory(category.value || 'all');
+byId('allergen-jump').onclick = () => {
+  const panel = byId('signature-allergens');
+  panel.focus({preventScroll: true});
+  panel.scrollIntoView({block: 'nearest'});
+};
 byId('close').onclick = () => detail.close();
 detail.addEventListener('close', () => opener?.focus());
 renderLanguage();
