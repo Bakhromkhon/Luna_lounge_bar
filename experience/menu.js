@@ -11,6 +11,7 @@ const category = byId('category');
 const tabs = byId('tabs');
 const items = byId('items');
 const detail = byId('detail');
+const featured = menu.find(drink => drink.id === 'menu-014');
 let language = 0;
 let selection = 'all';
 let opener;
@@ -102,7 +103,7 @@ function renderMenu() {
 
 function selectCategory(value) {
   selection = value;
-  category.value = value;
+  category.value = categories[value] ? value : 'all';
   for (const button of tabs.children) {
     button.setAttribute('aria-pressed', String(button.value === value));
   }
@@ -126,7 +127,7 @@ function renderLanguage() {
   byId('close').setAttribute('aria-label', translate('Закрыть', 'Close'));
   category.replaceChildren();
   tabs.replaceChildren();
-  for (const [key, label] of Object.entries({...groups, ...categories})) {
+  for (const [key, label] of Object.entries({all: groups.all, ...categories})) {
     category.add(new Option(key === 'all' ? translate('Все категории', 'All categories') : label[language], key));
   }
   for (const [key, label] of Object.entries(groups)) {
@@ -136,6 +137,7 @@ function renderLanguage() {
     button.onclick = () => selectCategory(key);
     tabs.append(button);
   }
+  byId('featured-prices').replaceChildren(prices(featured));
   selectCategory(selection);
 }
 
@@ -145,5 +147,7 @@ byId('language').onclick = () => {
 };
 search.oninput = renderMenu;
 category.onchange = () => selectCategory(category.value);
+byId('featured-drink').onclick = event => openDrink(featured, event.currentTarget);
+byId('close').onclick = () => detail.close();
 detail.addEventListener('close', () => opener?.focus());
 renderLanguage();

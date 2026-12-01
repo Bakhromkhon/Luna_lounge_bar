@@ -21,14 +21,27 @@
   <main>
     <section class="hero" aria-labelledby="title">
       <div class="hero-content">
-        <p class="eyebrow">LOUNGE & BAR <span>24/7</span></p>
-        <h1 id="title" data-en="Bar menu" data-ru="Барная карта">Барная карта</h1>
-        <a class="primary" href="#menu" data-en="Explore the menu" data-ru="Смотреть меню">Смотреть меню</a>
+        <p class="eyebrow" data-en="ST PETERSBURG · OPEN 24 HOURS" data-ru="САНКТ-ПЕТЕРБУРГ · КРУГЛОСУТОЧНО">САНКТ-ПЕТЕРБУРГ · КРУГЛОСУТОЧНО</p>
+        <h1 id="title">LUNA</h1>
+        <p class="hero-subtitle">Lounge &amp; Bar</p>
+        <a class="primary" href="#menu" data-en="Open the bar menu" data-ru="Открыть барную карту">Открыть барную карту</a>
+      </div>
+      <div class="hero-image" aria-hidden="true"></div>
+    </section>
+    <section class="spotlight shell" aria-labelledby="featured-name">
+      <div class="spotlight-image" aria-hidden="true"></div>
+      <div class="spotlight-content">
+        <p class="eyebrow" data-en="ITALY · TUSCANY" data-ru="ИТАЛИЯ · ТОСКАНА">ИТАЛИЯ · ТОСКАНА</p>
+        <h2 id="featured-name">Piccini Chianti DOCG</h2>
+        <p data-en="Dry red wine" data-ru="Красное сухое вино">Красное сухое вино</p>
+        <div id="featured-prices"></div>
+        <button id="featured-drink" type="button" aria-haspopup="dialog" data-en="Wine details & story" data-ru="О вине и его истории">О вине и его истории</button>
       </div>
     </section>
+    <div class="menu-paper">
     <section class="menu shell" id="menu" aria-labelledby="menu-title">
       <div class="menu-title">
-        <h2 id="menu-title" data-en="Drinks" data-ru="Напитки">Напитки</h2>
+        <h2 id="menu-title" data-en="Bar menu" data-ru="Барная карта">Барная карта</h2>
         <p class="preview" data-en="Preview" data-ru="Предпросмотр">Предпросмотр</p>
       </div>
       <div class="menu-tools">
@@ -43,6 +56,7 @@
       <div id="items"></div>
       <noscript>Для просмотра барной карты включите JavaScript.</noscript>
     </section>
+    </div>
   </main>
   <footer class="shell" id="visit">
     <div>
@@ -52,8 +66,8 @@
     <a href="https://pribaltiyskaya.cosmosgroup.ru/restaurants/luna-lounge-bar" data-en="Details and reservations" data-ru="Как добраться и забронировать">Как добраться и забронировать</a>
   </footer>
   <dialog id="detail" aria-labelledby="drink-name">
+    <div class="detail-toolbar"><button type="button" class="close" id="close" aria-label="Закрыть" autofocus>×</button></div>
     <div class="detail-body">
-      <form method="dialog"><button class="close" id="close" aria-label="Закрыть" autofocus>×</button></form>
       <p class="eyebrow" id="drink-category"></p>
       <h2 id="drink-name"></h2>
       <p id="drink-alt"></p>
