@@ -3,7 +3,24 @@ const groups = {
   wine: ['Вино', 'Wine', ['sparkling', 'white', 'red', 'rose', 'nonalcoholic', 'porto']],
   spirits: ['Крепкие', 'Spirits', ['cognac', 'singlemalt', 'whisky', 'vodka', 'gin', 'rum', 'tequila', 'shot', 'liqueur', 'vermouth']],
   beers: ['Пиво', 'Beer', ['draft', 'beer']],
+  coffeeTea: ['Кофе и чай', 'Coffee & tea', ['coffee', 'coffeeAdd', 'tea']],
+  softDrinks: ['Вода и соки', 'Water & soft drinks', ['water', 'juice', 'fresh', 'shakes', 'soft']],
 };
+
+const foodCategories = Object.fromEntries(Object.entries(kitchenCategories).slice(0, 7));
+const softCategories = Object.fromEntries(Object.entries(kitchenCategories).slice(7));
+const drinkCategories = {...softCategories, ...categories};
+const drinks = [...kitchen.filter(item => item.category in softCategories), ...menu];
+const dishes = kitchen.filter(item => item.category in foodCategories);
+const allCategories = {...categories, ...kitchenCategories};
+const foodGroups = {
+  all: groups.all,
+  salads: kitchenCategories.salads,
+  mains: kitchenCategories.mains,
+  pizza: kitchenCategories.pizza,
+  pasta: kitchenCategories.pasta,
+};
+let mode = 'kitchen';
 
 const byId = id => document.getElementById(id);
 const search = byId('search');
@@ -28,25 +45,95 @@ function element(tag, className, value) {
 function prices(drink) {
   const list = element('div', 'prices');
   const formatter = new Intl.NumberFormat(translate('ru-RU', 'en-GB'));
-  for (const {ml, rub} of drink.servings) {
+  for (const {ml, amount = ml, unit = 'ml', rub, extra} of drink.servings) {
     const row = element('div', 'price');
     row.append(
-      element('span', '', formatter.format(ml) + translate(' мл', ' ml')),
-      element('strong', '', formatter.format(rub) + '\u00a0₽'),
+      element('span', '', formatter.format(amount) + (unit === 'g' ? translate(' г', ' g') : translate(' мл', ' ml'))),
+      element('strong', '', (extra ? '+' : '') + formatter.format(rub) + '\u00a0₽'),
     );
     list.append(row);
   }
   return list;
 }
 
+function detailSection(parent, title, copy) {
+  const section = element('section', 'detail-section');
+  section.append(element('h3', '', title), copy);
+  parent.append(section);
+}
+
 function openDrink(drink, button) {
   opener = button;
-  byId('drink-category').textContent = categories[drink.category][language];
+  detail.scrollTop = 0;
+  const content = academyContent[drink.id];
+  const isFood = drink.category in foodCategories;
+  const photo = byId('detail-photo');
+  const img = photo.querySelector('img');
+  const caption = photo.querySelector('figcaption');
+  photo.hidden = !content?.image;
+  if (content?.image) {
+    img.onerror = () => { photo.hidden = true; };
+    img.src = content.image;
+    caption.hidden = !content.example;
+    caption.textContent = translate('Один из вариантов подачи', 'One serving option');
+  } else {
+    img.removeAttribute('src');
+  }
+  byId('drink-category').textContent = allCategories[drink.category][language];
   byId('drink-name').textContent = drink.name[language];
   byId('drink-alt').textContent = drink.name[1 - language];
   byId('drink-alt').lang = translate('en', 'ru');
-  byId('drink-description').textContent = drink.description[language];
   byId('drink-prices').replaceChildren(prices(drink));
+
+  const sections = byId('detail-sections');
+  sections.replaceChildren();
+  const ingredients = content?.ingredients?.[language] || drink.description[language];
+  if (ingredients) {
+    const title = content?.ingredients || isFood ? translate('Состав', 'Ingredients') : translate('О напитке', 'About the drink');
+    detailSection(sections, title, element('p', '', ingredients));
+  }
+  if (drink.options) {
+    const options = element('ul', 'option-list');
+    for (const option of drink.options[language].split(' · ')) options.append(element('li', '', option));
+    detailSection(sections, translate('Варианты', 'Options'), options);
+  }
+  if (drink.extras) {
+    const extras = element('ul', 'extra-list');
+    for (const [ru, en, rub] of drink.extras) {
+      const row = element('li');
+      row.append(element('span', '', translate(ru, en)), element('strong', '', '+' + rub + ' ₽'));
+      extras.append(row);
+    }
+    detailSection(sections, translate('Можно добавить', 'Add-ons'), extras);
+  }
+  const kitchenStory = kitchenStories[drink.id];
+  if (kitchenStory || content?.story) {
+    const story = kitchenStory?.text ?? content.story;
+    const block = element('div');
+    block.append(element('p', '', story[language]));
+    if (kitchenStory) {
+      const source = element('a', '', 'UNESCO');
+      source.href = kitchenStory.url;
+      block.append(source);
+    }
+    detailSection(sections, translate('История и подача', 'Story & serving'), block);
+  }
+  if (kitchenPairings[drink.id]) {
+    const pairings = element('ul', 'extra-list pairings');
+    for (const id of kitchenPairings[drink.id]) {
+      const match = menu.find(item => item.id === id);
+      const row = element('li');
+      row.append(element('span', '', match.name[language]), prices(match));
+      pairings.append(row);
+    }
+    detailSection(sections, translate('К блюду', 'Pair with'), pairings);
+  }
+  if (drink.category in kitchenCategories) {
+    sections.append(element('p', 'ingredient-note', translate(
+      'Полный состав и информацию об аллергенах уточните у команды бара.',
+      'Ask the bar team for the full ingredients and allergen information.',
+    )));
+  }
   const story = byId('story');
   story.hidden = drink.id !== 'menu-014';
   story.open = false;
@@ -58,9 +145,19 @@ function drinkRow(drink) {
   const button = element('button', 'drink');
   button.type = 'button';
   button.setAttribute('aria-haspopup', 'dialog');
+  const image = drink.category in foodCategories ? academyContent[drink.id]?.image : null;
+  if (image) {
+    const thumbnail = element('img', 'dish-thumb');
+    thumbnail.src = image;
+    thumbnail.alt = '';
+    thumbnail.loading = 'lazy';
+    thumbnail.onerror = () => { thumbnail.remove(); button.classList.remove('has-thumb'); };
+    button.classList.add('has-thumb');
+    button.append(thumbnail);
+  }
   const text = element('span');
   text.append(element('span', 'drink-name', drink.name[language]));
-  if (drink.description[language]) {
+  if (mode === 'bar' && drink.description[language]) {
     text.append(element('span', 'drink-context', drink.description[language]));
   }
   const chevron = element('span', 'chevron');
@@ -73,14 +170,15 @@ function drinkRow(drink) {
 
 function renderMenu() {
   const words = normalize(search.value).trim().split(/\s+/).filter(Boolean);
+  const currentCategories = mode === 'kitchen' ? foodCategories : drinkCategories;
   const allowed = groups[selection]?.[2] ?? [selection];
-  const found = menu.filter(drink => {
+  const found = (mode === 'kitchen' ? dishes : drinks).filter(drink => {
     if (selection !== 'all' && !allowed.includes(drink.category)) return false;
-    const searchable = normalize([...drink.name, ...drink.description, ...categories[drink.category]].join(' '));
+    const searchable = normalize([...drink.name, ...drink.description, ...allCategories[drink.category], ...(drink.options ?? [])].join(' '));
     return words.every(word => searchable.includes(word));
   });
   const output = document.createDocumentFragment();
-  for (const [key, label] of Object.entries(categories)) {
+  for (const [key, label] of Object.entries(currentCategories)) {
     const drinks = found.filter(drink => drink.category === key);
     if (!drinks.length) continue;
     const section = element('section', 'menu-section');
@@ -102,7 +200,7 @@ function renderMenu() {
 
 function selectCategory(value) {
   selection = value;
-  category.value = categories[value] ? value : '';
+  category.value = (mode === 'kitchen' ? foodCategories : drinkCategories)[value] ? value : '';
   for (const button of tabs.children) {
     button.setAttribute('aria-pressed', String(button.value === value));
   }
@@ -111,7 +209,7 @@ function selectCategory(value) {
 
 function renderLanguage() {
   document.documentElement.lang = translate('ru', 'en');
-  document.title = translate('Барная карта · LUNA Lounge & Bar', 'Bar menu · LUNA Lounge & Bar');
+  document.title = translate('Меню · LUNA Lounge & Bar', 'Menu · LUNA Lounge & Bar');
   for (const node of document.querySelectorAll('[data-ru]')) {
     node.textContent = node.dataset[document.documentElement.lang];
   }
@@ -120,19 +218,21 @@ function renderLanguage() {
   toggle.textContent = translate('EN', 'RU');
   toggle.lang = translate('en', 'ru');
   toggle.setAttribute('aria-label', translate('Switch to English', 'Переключить на русский'));
-  search.placeholder = translate('Поиск напитка', 'Find a drink');
+  search.placeholder = mode === 'kitchen' ? translate('Поиск блюда', 'Find a dish') : translate('Поиск напитка', 'Find a drink');
   search.setAttribute('aria-label', search.placeholder);
-  category.setAttribute('aria-label', translate('Категория напитков', 'Drink category'));
+  category.setAttribute('aria-label', translate('Категория меню', 'Menu category'));
   tabs.setAttribute('aria-label', translate('Разделы меню', 'Menu sections'));
   byId('close').setAttribute('aria-label', translate('Закрыть', 'Close'));
+  const currentCategories = mode === 'kitchen' ? foodCategories : drinkCategories;
+  const currentGroups = mode === 'kitchen' ? foodGroups : groups;
   category.replaceChildren();
   tabs.replaceChildren();
   const categoryLabel = new Option(translate('Все категории', 'All categories'), '');
   category.add(categoryLabel);
-  for (const [key, label] of Object.entries(categories)) {
+  for (const [key, label] of Object.entries(currentCategories)) {
     category.add(new Option(label[language], key));
   }
-  for (const [key, label] of Object.entries(groups)) {
+  for (const [key, label] of Object.entries(currentGroups)) {
     const button = element('button', '', label[language]);
     button.type = 'button';
     button.value = key;
@@ -142,6 +242,18 @@ function renderLanguage() {
   selectCategory(selection);
 }
 
+for (const button of byId('menu-modes').children) {
+  button.onclick = () => {
+    mode = button.value;
+    selection = 'all';
+    search.value = '';
+    for (const control of byId('menu-modes').children) {
+      control.setAttribute('aria-pressed', String(control.value === mode));
+    }
+    renderLanguage();
+  };
+  button.setAttribute('aria-pressed', String(button.value === mode));
+}
 byId('language').onclick = () => {
   language = 1 - language;
   renderLanguage();

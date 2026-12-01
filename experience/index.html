@@ -8,6 +8,8 @@
   <title>Барная карта · LUNA Lounge & Bar</title>
   <link rel="stylesheet" href="style.css">
   <script defer src="menu-data.js"></script>
+  <script defer src="kitchen-data.js"></script>
+  <script defer src="academy-content.js"></script>
   <script defer src="menu.js"></script>
 </head>
 <body id="top">
@@ -29,15 +31,19 @@
         <h1 id="title">LUNA</h1>
         <p class="hero-subtitle">Lounge &amp; Bar</p>
         <div class="hero-actions">
-          <a class="primary" href="#menu" data-en="Bar menu" data-ru="Барная карта">Барная карта</a>
+          <a class="primary" href="#menu" data-en="Menu" data-ru="Меню">Меню</a>
           <a class="secondary" href="#visit" data-en="How to find us" data-ru="Как найти">Как найти</a>
         </div>
       </div>
     </section>
     <section class="menu shell" id="menu" aria-labelledby="menu-title">
       <div class="menu-title">
-        <h2 id="menu-title" data-en="Bar menu" data-ru="Барная карта">Барная карта</h2>
+        <h2 id="menu-title" data-en="Menu" data-ru="Меню">Меню</h2>
         <p class="preview" data-en="Preview" data-ru="Предпросмотр">Предпросмотр</p>
+      </div>
+      <div class="menu-modes" id="menu-modes" role="group" aria-label="Меню кухни и бара">
+        <button type="button" value="kitchen" data-en="Kitchen" data-ru="Кухня">Кухня</button>
+        <button type="button" value="bar" data-en="Drinks" data-ru="Напитки">Напитки</button>
       </div>
       <div class="menu-tools">
         <label class="search">
@@ -61,12 +67,13 @@
   </footer>
   <dialog id="detail" aria-labelledby="drink-name">
     <div class="detail-toolbar"><button type="button" class="close" id="close" aria-label="Закрыть" autofocus>×</button></div>
+    <figure class="detail-photo" id="detail-photo" hidden><img alt=""><figcaption hidden></figcaption></figure>
     <div class="detail-body">
       <p class="eyebrow" id="drink-category"></p>
       <h2 id="drink-name"></h2>
       <p id="drink-alt"></p>
-      <p id="drink-description"></p>
       <div id="drink-prices"></div>
+      <div id="detail-sections"></div>
       <details id="story" hidden>
         <summary data-en="The story behind the wine" data-ru="История вина">История вина</summary>
         <p data-en="In 1882, Angiolo Piccini founded a winery in Poggibonsi, among the hills of Chianti. Five generations of the family have carried on his work." data-ru="В 1882 году Анджоло Пиччини основал винодельню в Поджибонси, среди холмов Кьянти. С тех пор его дело продолжили пять поколений семьи.">В 1882 году Анджоло Пиччини основал винодельню в Поджибонси, среди холмов Кьянти. С тех пор его дело продолжили пять поколений семьи.</p>
