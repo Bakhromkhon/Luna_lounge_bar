@@ -154,14 +154,7 @@ function openDrink(drink, button) {
   const kitchenStory = kitchenStories[drink.id];
   if (kitchenStory || content?.story) {
     const story = kitchenStory?.text ?? content.story;
-    const block = element('div');
-    block.append(element('p', '', story[language]));
-    if (kitchenStory) {
-      const source = element('a', '', 'UNESCO');
-      source.href = kitchenStory.url;
-      block.append(source);
-    }
-    detailSection(sections, translate('История и подача', 'Story & serving'), block);
+    detailSection(sections, isFood ? translate('О блюде', 'About the dish') : translate('О напитке', 'About the drink'), element('p', '', story[language]));
   }
   if (kitchenPairings[drink.id]) {
     const pairings = element('ul', 'extra-list pairings');
@@ -176,6 +169,7 @@ function openDrink(drink, button) {
         copy.append(element('span', 'pairing-name', match.name[language]));
         const note = caesarPairingNotes[match.id];
         if (note) copy.append(element('span', 'pairing-note', note[language]));
+        copy.append(element('span', 'pairing-more', translate('О напитке', 'Drink details')));
         link.append(copy, prices(match));
         link.onclick = () => {
           returnToDish = {drink, id: match.id, scrollTop: detail.scrollTop};
@@ -188,7 +182,7 @@ function openDrink(drink, button) {
       }
       pairings.append(row);
     }
-    detailSection(sections, translate('К блюду', 'Pair with'), pairings);
+    detailSection(sections, translate('Гастропара', 'Drink pairings'), pairings);
   }
   if (!signature && drink.category in kitchenCategories) {
     sections.append(element('p', 'ingredient-note', translate(
