@@ -1,0 +1,9 @@
+.selection-launch,.selection-toggle,.selection-row button,.selection-close { min-height:44px; padding:6px 15px; color:var(--accent); background:transparent; border:1px solid var(--line); border-radius:24px; }
+.selection-toggle { margin-top:10px; font-size:.86rem }
+.selection-toggle[aria-pressed=true] { border-color:var(--accent) }
+.selection-sheet { padding:24px; }
+.selection-sheet h2 { margin-right:48px }
+.selection-sheet p { color:var(--muted); margin:12px 0 }
+.selection-close { float:right; width:44px; font-size:1.4rem; }
+.selection-row { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:8px; border-top:1px solid var(--line); padding:12px 0 }
+.selection-row button { justify-self:start; font-size:.8rem }

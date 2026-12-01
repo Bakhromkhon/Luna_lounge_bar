@@ -95,7 +95,9 @@ function renderTasteProfile(visible) {
   }
 }
 
-function openDrink(drink, button) {
+function openDrink(drink, button, returning = false) {
+  detail.dataset.itemId = drink.id;
+  detail.classList.toggle('returning', returning);
   if (!detail.open) opener = button;
   byId('detail-back').hidden = !returnToDish;
   detail.scrollTop = 0;
@@ -120,12 +122,12 @@ function openDrink(drink, button) {
   }
   byId('drink-category').textContent = allCategories[drink.category][language];
   byId('drink-name').textContent = drink.name[language];
-  byId('drink-alt').textContent = drink.name[1 - language];
-  byId('drink-alt').lang = translate('en', 'ru');
   byId('drink-prices').replaceChildren(prices(drink));
 
   const sections = byId('detail-sections');
   sections.replaceChildren();
+  byId('detail-history').replaceChildren();
+  byId('detail-pairings').replaceChildren();
   const ingredients = content?.ingredients?.[language] || drink.description[language];
   if (ingredients) {
     const title = content?.ingredients || isFood ? translate('Состав', 'Ingredients') : translate('О напитке', 'About the drink');
@@ -154,35 +156,42 @@ function openDrink(drink, button) {
   const kitchenStory = kitchenStories[drink.id];
   if (kitchenStory || content?.story) {
     const story = kitchenStory?.text ?? content.story;
-    detailSection(sections, isFood ? translate('О блюде', 'About the dish') : translate('О напитке', 'About the drink'), element('p', '', story[language]));
+    const history = element('details');
+    history.append(element('summary', '', isFood ? translate('О блюде', 'About the dish') : translate('О напитке', 'About the drink')), element('p', '', story[language]));
+    byId('detail-history').append(history);
   }
   if (kitchenPairings[drink.id]) {
     const pairings = element('ul', 'extra-list pairings');
     for (const id of kitchenPairings[drink.id]) {
       const match = menu.find(item => item.id === id);
       const row = element('li');
-      if (signature) {
-        const link = element('button', 'pairing-button');
-        link.type = 'button';
-        link.value = match.id;
-        const copy = element('span', 'pairing-copy');
-        copy.append(element('span', 'pairing-name', match.name[language]));
-        const note = caesarPairingNotes[match.id];
-        if (note) copy.append(element('span', 'pairing-note', note[language]));
-        copy.append(element('span', 'pairing-more', translate('О напитке', 'Drink details')));
-        link.append(copy, prices(match));
-        link.onclick = () => {
-          returnToDish = {drink, id: match.id, scrollTop: detail.scrollTop};
-          openDrink(match, button);
-          byId('detail-back').focus({preventScroll: true});
-        };
-        row.append(link);
-      } else {
-        row.append(element('span', '', match.name[language]), prices(match));
+      const link = element('button', 'pairing-button');
+      link.type = 'button';
+      link.value = match.id;
+      const copy = element('span', 'pairing-copy');
+      copy.append(element('span', 'pairing-name', match.name[language]));
+      const note = signature && caesarPairingNotes[match.id];
+      if (note) copy.append(element('span', 'pairing-note', note[language]));
+      copy.append(element('span', 'pairing-more', translate('О напитке', 'Drink details')));
+      const imageUrl = academyContent[match.id]?.image;
+      if (imageUrl) {
+        const thumb = element('img', 'pairing-thumb');
+        thumb.alt = '';
+        thumb.loading = 'lazy';
+        thumb.src = imageUrl;
+        thumb.onerror = () => thumb.remove();
+        link.append(thumb);
       }
+      link.append(copy, prices(match));
+      link.onclick = () => {
+        returnToDish = {drink, id: match.id, scrollTop: detail.scrollTop};
+        openDrink(match, button);
+        byId('detail-back').focus({preventScroll: true});
+      };
+      row.append(link);
       pairings.append(row);
     }
-    detailSection(sections, translate('Гастропара', 'Drink pairings'), pairings);
+    detailSection(byId('detail-pairings'), translate('Хорошо сочетается с…', 'Pairs well with…'), pairings);
   }
   if (!signature && drink.category in kitchenCategories) {
     sections.append(element('p', 'ingredient-note', translate(
@@ -325,7 +334,7 @@ byId('detail-back').onclick = () => {
   const previous = returnToDish;
   if (!previous) return;
   returnToDish = undefined;
-  openDrink(previous.drink, opener);
+  openDrink(previous.drink, opener, true);
   detail.scrollTop = previous.scrollTop;
   [...detail.querySelectorAll('.pairing-button')].find(button => button.value === previous.id)?.focus({preventScroll: true});
 };

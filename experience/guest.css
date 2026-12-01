@@ -1,0 +1,24 @@
+.table-menu .hero { display:none; }
+.menu-title {
+  position:sticky; top:65px; z-index:1; align-items:center;
+  padding-block:10px; background:var(--bg); border-bottom:1px solid var(--line);
+}
+.menu-title .menu-modes { margin:0; }
+.dish-preview {
+  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical;
+  overflow:hidden; color:var(--muted); font-size:.84rem; line-height:1.35; margin-top:5px;
+}
+.menu-section:has(.dish-thumb) .menu-list { border-inline:0; background:transparent; border-radius:0; }
+.drink.has-thumb { grid-template-columns:104px minmax(0,1fr) max-content 10px; }
+.dish-thumb { width:104px; height:82px; border-radius:8px; }
+.reset-search { padding:10px 16px; min-height:44px; border:1px solid var(--accent); color:var(--accent); border-radius:22px; background:transparent; }
+@media (max-width:600px) {
+  .menu-title { top:56px; gap:5px; }
+  .menu-title h2 { font-size:1.5rem; }
+  .menu-title .menu-modes button { padding-inline:12px; }
+  .drink.has-thumb { grid-template-columns:76px minmax(0,1fr) max-content; gap:10px; padding-inline:0; }
+  .drink.has-thumb .chevron { display:none; }
+  .drink.has-thumb .price { flex-direction:column-reverse; gap:0; align-items:flex-end; }
+  .drink.has-thumb .prices { min-width:0; }
+  .dish-thumb { width:76px; height:76px; }
+}

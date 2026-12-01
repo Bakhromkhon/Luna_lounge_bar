@@ -7,10 +7,15 @@
   <meta name="theme-color" content="#111a19">
   <title>Барная карта · LUNA Lounge & Bar</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="card.css">
   <script defer src="menu-data.js"></script>
   <script defer src="kitchen-data.js"></script>
   <script defer src="academy-content.js"></script>
   <script defer src="menu.js"></script>
+  <link rel="stylesheet" href="guest.css">
+  <script defer src="guest.js"></script>
+  <link rel="stylesheet" href="saved.css">
+  <script defer src="saved.js"></script>
 </head>
 <body id="top">
   <header class="topbar">
@@ -70,7 +75,6 @@
     <div class="detail-body">
       <p class="eyebrow" id="drink-category"></p>
       <h2 id="drink-name"></h2>
-      <p id="drink-alt"></p>
       <div id="drink-prices"></div>
       <div class="signature-summary" id="signature-summary" hidden>
         <p data-ru="Куриное филе, хрустящий романо, пармезан и крутоны с соусом «Цезарь»." data-en="Chicken fillet, crisp romaine, Parmesan and croutons with Caesar dressing.">Куриное филе, хрустящий романо, пармезан и крутоны с соусом «Цезарь».</p>
@@ -94,6 +98,8 @@
         </ul>
         <p data-ru="Если у вас аллергия, сообщите об этом официанту перед заказом. Он уточнит состав блюда и способ приготовления." data-en="If you have a food allergy, tell your server before ordering. They can check the ingredients and how the dish is prepared.">Если у вас аллергия, сообщите об этом официанту перед заказом. Он уточнит состав блюда и способ приготовления.</p>
       </section>
+      <div id="detail-pairings"></div>
+      <div id="detail-history"></div>
       <details id="story" hidden>
         <summary data-en="The story behind the wine" data-ru="История вина">История вина</summary>
         <p data-en="In 1882, Angiolo Piccini founded a winery in Poggibonsi, among the hills of Chianti. Five generations of the family have carried on his work." data-ru="В 1882 году Анджоло Пиччини основал винодельню в Поджибонси, среди холмов Кьянти. С тех пор его дело продолжили пять поколений семьи.">В 1882 году Анджоло Пиччини основал винодельню в Поджибонси, среди холмов Кьянти. С тех пор его дело продолжили пять поколений семьи.</p>
