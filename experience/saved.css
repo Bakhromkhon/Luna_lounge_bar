@@ -7,3 +7,21 @@
 .selection-close { float:right; width:44px; font-size:1.4rem; }
 .selection-row { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:8px; border-top:1px solid var(--line); padding:12px 0 }
 .selection-row button { justify-self:start; font-size:.8rem }
+
+.selection-sheet {
+  --ink: #282219;
+  --muted: #62594c;
+  --accent: #55432e;
+  --line: #cec3b1;
+  background: #f5f0e5;
+  color: var(--ink);
+  padding: clamp(20px, 5vw, 36px);
+  border: 0;
+}
+.selection-sheet h2 {
+  font: normal clamp(2rem, 7vw, 3rem)/1.08 Georgia, serif;
+  letter-spacing: -.04em;
+}
+.selection-sheet .selection-row { padding-block: 18px; }
+.selection-sheet .selection-row strong { color: var(--ink); }
+.selection-sheet .selection-row button { color: var(--muted); }

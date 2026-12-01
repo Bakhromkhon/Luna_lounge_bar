@@ -8,3 +8,40 @@
 .pairing-thumb { width: 52px; height: 66px; object-fit: cover; border-radius: 6px; grid-row: span 2; }
 #detail-pairings .pairing-button:has(.pairing-thumb) { grid-template-columns: 52px minmax(0, 1fr); }
 #detail-pairings .pairing-button:has(.pairing-thumb) .prices { grid-column: 2; justify-self: start; }
+
+/* Warm menu stock set against the midnight dining room. */
+#detail {
+  --ink: #282219;
+  --muted: #62594c;
+  --accent: #55432e;
+  --lavender: #67553c;
+  --line: #cec3b1;
+  --panel: #f5f0e5;
+  color-scheme: light;
+  color: var(--ink);
+  background: var(--panel);
+  border: 0;
+  box-shadow: 0 24px 80px #08080d66;
+}
+#detail::backdrop { background: #080a16db; }
+#detail .detail-toolbar { background: var(--panel); }
+#detail.signature-detail .detail-toolbar { background: transparent; }
+#detail .close, #detail .detail-back { background: #fffaf0; color: #31291e; border-color: #b6aa95; }
+#detail .detail-photo { background: #e6dece; }
+#detail .detail-photo figcaption { color: #fffaf0; }
+#detail .eyebrow { font-weight: 680; letter-spacing: .16em; }
+#detail #drink-name { font-family: Georgia, 'Times New Roman', serif; font-weight: 500; letter-spacing: -.045em; line-height: 1.03; text-wrap: balance; }
+#detail.signature-detail #drink-name { font-size: clamp(2.4rem, 8vw, 4.1rem); }
+#detail .signature-summary button { color: #533c25; background: #eee3ce; border-color: #bcaa89; }
+#detail .taste-profile { background: #211f29; color: #fff9ee; border: 0; border-radius: 12px; padding: 18px; }
+#detail .taste-heading h3, #detail .signature-allergens h3, #detail .detail-section h3 { font-family: Georgia, 'Times New Roman', serif; font-size: 1.35rem; font-weight: 500; }
+#detail .taste-score { color: #e9e1d4; }
+#detail .taste-track { background: #48434f; }
+#detail .signature-allergens { color: #44392a; background: #eee5d4; border: 0; }
+#detail .signature-allergens h3, #detail .detail-section h3 { color: #30291f; }
+#detail .allergen-list li { border-color: #baa98b; }
+#detail .pairing-button { background: #ebe2d3; border-color: #96764e; }
+#detail .pairing-button:hover { background: #e3d6c1; }
+#detail .pairing-name { color: #3e3022; }
+#detail .pairing-thumb { object-fit: contain; background: #fcf8f0; }
+#detail :focus-visible { outline-color: #976324; }
