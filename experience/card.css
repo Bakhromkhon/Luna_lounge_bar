@@ -1,49 +1,47 @@
-.returning .taste-fill { animation: none; }
-#detail-pairings .pairings { display: grid; gap: .65rem; }
-#detail-pairings .pairings li { display: block; padding: 0; border: 0; }
-#detail-pairings .pairing-button { border: 0; border-left: 2px solid var(--accent); border-radius: 0 12px 12px 0; padding: 15px; }
-.signature-detail .ingredient-list { display: flex; flex-wrap: wrap; gap: 0 .4em; }
-.signature-detail .ingredient-list li { padding: 0; border: 0; background: transparent; color: var(--muted); }
-.signature-detail .ingredient-list li:not(:last-child)::after { content: ','; }
-.pairing-thumb { width: 52px; height: 66px; object-fit: contain; background: #fcf8f0; border-radius: 6px; grid-row: span 2; }
-.pairing-thumb--food { object-fit: cover; }
-#detail-pairings .pairing-button:has(.pairing-thumb) { grid-template-columns: 52px minmax(0, 1fr); }
-#detail-pairings .pairing-button:has(.pairing-thumb) .prices { grid-column: 2; justify-self: start; }
-
-/* Warm menu stock set against the midnight dining room. */
-#detail {
-  --ink: #282219;
-  --muted: #62594c;
-  --accent: #55432e;
-  --lavender: #67553c;
-  --line: #cec3b1;
-  --panel: #f5f0e5;
-  color-scheme: light;
-  color: var(--ink);
-  background: var(--panel);
-  border: 0;
-  box-shadow: 0 24px 80px #08080d66;
+.signature-detail { width: min(calc(100% - 32px), 760px); }
+.signature-detail .detail-photo { margin-bottom: 20px; }
+.signature-detail .detail-photo .product-visual--detail { height: 340px; }
+.signature-detail #drink-name { font-size: clamp(2.4rem, 7vw, 4.25rem); }
+.signature-detail #drink-prices .price { min-width: 128px; }
+.signature-summary { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 12px; color: #5f5b52; }
+.signature-summary p { flex: 1 1 220px; }
+.signature-summary button {
+  min-height: 44px; padding: 8px 13px; border: 1px solid #c9b797; border-radius: 7px;
+  color: #5b442b; background: #efe5d6; font-size: .9rem; font-weight: 650;
 }
-#detail::backdrop { background: #080a16db; }
-#detail .detail-toolbar { background: var(--panel); }
-#detail.signature-detail .detail-toolbar { background: transparent; }
-#detail .close, #detail .detail-back { background: #fffaf0; color: #31291e; border-color: #b6aa95; }
-#detail .detail-photo { background: #e6dece; }
-#detail .detail-photo figcaption { color: #fffaf0; }
-#detail .eyebrow { font-weight: 680; letter-spacing: .16em; }
-#detail #drink-name { font-family: Georgia, 'Times New Roman', serif; font-weight: 500; letter-spacing: -.045em; line-height: 1.03; text-wrap: balance; }
-#detail.signature-detail #drink-name { font-size: clamp(2.4rem, 8vw, 4.1rem); }
-#detail .signature-summary button { color: #533c25; background: #eee3ce; border-color: #bcaa89; }
-#detail .taste-profile { background: #211f29; color: #fff9ee; border: 0; border-radius: 12px; padding: 18px; }
-#detail .taste-heading h3, #detail .signature-allergens h3, #detail .detail-section h3 { font-family: Georgia, 'Times New Roman', serif; font-size: 1.35rem; font-weight: 500; }
-#detail .taste-score { color: #e9e1d4; }
-#detail .taste-track { background: #48434f; }
-#detail .signature-allergens { color: #44392a; background: #eee5d4; border: 0; }
-#detail .signature-allergens h3, #detail .detail-section h3 { color: #30291f; }
-#detail .allergen-list li { border-color: #baa98b; }
-#detail .pairing-button { background: #ebe2d3; border-color: #96764e; }
-#detail .pairing-button:hover { background: #e3d6c1; }
-#detail .pairing-name { color: #3e3022; }
-#detail .pairing-thumb { object-fit: contain; background: #fcf8f0; }
-#detail .pairing-thumb--food { object-fit: cover; background: #f7f2e8; }
-#detail :focus-visible { outline-color: #976324; }
+.signature-allergens {
+  margin-top: 12px; padding: 18px; border: 1px solid #ded2bd; border-radius: 10px;
+  color: #4c483e; background: #f0eadf; scroll-margin-block: 12px;
+}
+.signature-allergens h3 { color: #342d22; font: 500 1.5rem/1.15 "Iowan Old Style", Baskerville, Georgia, serif; }
+.signature-allergens p { margin-top: 6px; color: #5f5b52; font-size: .92rem; }
+.allergen-list { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0; padding: 0; list-style: none; }
+.allergen-list li { padding: 5px 10px; border: 1px solid #d5c6ad; border-radius: 6px; color: #4c473d; background: #faf7f0; font-size: .9rem; }
+.signature-summary[hidden], .signature-allergens[hidden] { display: none; }
+.ingredient-list { display: flex; flex-wrap: wrap; gap: 0 .45em; margin: 9px 0 0; padding: 0; list-style: none; }
+.ingredient-list li { padding: 0; color: #5f5b52; background: transparent; }
+.ingredient-list li:not(:last-child)::after { content: ","; }
+
+.taste-profile {
+  margin-top: 21px; padding: 18px; border: 0; border-radius: 10px;
+  color: #f8f5ed; background: #252a23;
+}
+.taste-profile[hidden] { display: none; }
+.taste-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 5px 10px; margin-bottom: 13px; }
+.taste-heading h3 { color: #f8f5ed; font: 500 1.45rem/1.15 "Iowan Old Style", Baskerville, Georgia, serif; }
+.taste-meters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px 20px; }
+.taste-meter { display: grid; grid-template-columns: minmax(0, 1fr) max-content; gap: 5px; min-width: 0; }
+.taste-label, .taste-score { font-size: .88rem; }
+.taste-label { color: #e4e1d8; }
+.taste-score { color: #f4d5ab; font-variant-numeric: tabular-nums; }
+.taste-track { grid-column: 1 / -1; height: 4px; overflow: hidden; border-radius: 20px; background: #5b5e55; }
+.taste-fill { display: block; width: 100%; height: 100%; border-radius: inherit; background: #d7ad78; transform: scaleX(var(--taste-level)); transform-origin: left center; }
+.taste-profile:not(.taste-visible) .taste-fill { transform: scaleX(0); }
+.taste-profile.taste-visible .taste-fill { animation: taste-rise 7s cubic-bezier(.16,.65,.3,1) both; }
+@keyframes taste-rise { from { transform: scaleX(0); } to { transform: scaleX(var(--taste-level)); } }
+@media (max-width: 480px) {
+  .taste-meters { grid-template-columns: 1fr; gap: 10px; }
+  .signature-detail .detail-photo .product-visual--detail { height: 280px; }
+  .signature-allergens { padding: 15px; }
+}
+@media (prefers-reduced-motion: reduce) { .taste-profile.taste-visible .taste-fill { animation: none; transform: scaleX(var(--taste-level)); } }

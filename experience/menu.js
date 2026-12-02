@@ -22,16 +22,18 @@ for (const [dishId, pairings] of Object.entries(kitchenPairings)) {
 }
 const foodGroups = {
   all: groups.all,
-  salads: kitchenCategories.salads,
+  salads: ['Салаты и закуски', 'Salads & starters', ['salads']],
+  snacks: kitchenCategories.snacks,
   mains: kitchenCategories.mains,
+  soups: kitchenCategories.soups,
   pizza: kitchenCategories.pizza,
   pasta: kitchenCategories.pasta,
+  gelato: kitchenCategories.gelato,
 };
 let mode = 'kitchen';
 
 const byId = id => document.getElementById(id);
 const search = byId('search');
-const category = byId('category');
 const tabs = byId('tabs');
 const items = byId('items');
 const detail = byId('detail');
@@ -42,6 +44,7 @@ let returnToPairing;
 const translate = (ru, en) => language ? en : ru;
 const normalize = text => text.toLowerCase().normalize('NFD')
   .replace(/ё/g, 'е').replace(/\p{M}/gu, '').replace(/[’']/g, '');
+let tasteObserver;
 
 function element(tag, className, value) {
   const node = document.createElement(tag);
@@ -89,7 +92,10 @@ const caesarTaste = [
 
 
 function renderTasteProfile(visible) {
-  byId('taste-profile').hidden = !visible;
+  tasteObserver?.disconnect();
+  const profile = byId('taste-profile');
+  profile.hidden = !visible;
+  profile.classList.remove('taste-visible');
   const container = byId('taste-meters');
   container.replaceChildren();
   if (!visible) return;
@@ -104,6 +110,17 @@ function renderTasteProfile(visible) {
     track.append(fill);
     row.append(label, score, track);
     container.append(row);
+  }
+  if ('IntersectionObserver' in window) {
+    tasteObserver = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        profile.classList.add('taste-visible');
+        tasteObserver.disconnect();
+      }
+    }, {root: detail, threshold: 0.18});
+    tasteObserver.observe(profile);
+  } else {
+    profile.classList.add('taste-visible');
   }
 }
 
@@ -122,9 +139,6 @@ function openDrink(drink, button, returning = false) {
   renderTasteProfile(signature);
   const photo = byId('detail-photo');
   photo.replaceChildren(productVisual(drink, 'detail'));
-  if (content?.example) {
-    photo.append(element('figcaption', '', translate('Один из вариантов подачи', 'One serving option')));
-  }
   photo.hidden = false;
   byId('drink-category').textContent = allCategories[drink.category][language];
   byId('drink-name').textContent = drink.name[language];
@@ -245,6 +259,18 @@ function drinkRow(drink) {
   return item;
 }
 
+function renderHeroVisual() {
+  const hero = byId('hero-art');
+  if (!hero) return;
+  const featured = mode === 'kitchen'
+    ? dishes.find(item => item.id === 'chicken-caesar')
+    : menu.find(item => item.id === 'menu-001');
+  if (featured) {
+    hero.dataset.kind = featured.category in foodCategories ? 'food' : 'drink';
+    hero.replaceChildren(productVisual(featured, 'hero'));
+  }
+}
+
 function renderMenu() {
   const words = normalize(search.value).trim().split(/\s+/).filter(Boolean);
   const currentCategories = mode === 'kitchen' ? foodCategories : drinkCategories;
@@ -277,7 +303,6 @@ function renderMenu() {
 
 function selectCategory(value) {
   selection = value;
-  category.value = (mode === 'kitchen' ? foodCategories : drinkCategories)[value] ? value : '';
   for (const button of tabs.children) {
     button.setAttribute('aria-pressed', String(button.value === value));
   }
@@ -297,19 +322,11 @@ function renderLanguage() {
   toggle.setAttribute('aria-label', translate('Switch to English', 'Переключить на русский'));
   search.placeholder = mode === 'kitchen' ? translate('Поиск блюда', 'Find a dish') : translate('Поиск напитка', 'Find a drink');
   search.setAttribute('aria-label', search.placeholder);
-  category.setAttribute('aria-label', translate('Категория меню', 'Menu category'));
   tabs.setAttribute('aria-label', translate('Разделы меню', 'Menu sections'));
   byId('close').setAttribute('aria-label', translate('Закрыть', 'Close'));
   updateDetailBack();
-  const currentCategories = mode === 'kitchen' ? foodCategories : drinkCategories;
   const currentGroups = mode === 'kitchen' ? foodGroups : groups;
-  category.replaceChildren();
   tabs.replaceChildren();
-  const categoryLabel = new Option(translate('Все категории', 'All categories'), '');
-  category.add(categoryLabel);
-  for (const [key, label] of Object.entries(currentCategories)) {
-    category.add(new Option(label[language], key));
-  }
   for (const [key, label] of Object.entries(currentGroups)) {
     const button = element('button', '', label[language]);
     button.type = 'button';
@@ -318,6 +335,7 @@ function renderLanguage() {
     tabs.append(button);
   }
   selectCategory(selection);
+  renderHeroVisual();
 }
 
 for (const button of byId('menu-modes').children) {
@@ -337,7 +355,6 @@ byId('language').onclick = () => {
   renderLanguage();
 };
 search.oninput = renderMenu;
-category.onchange = () => selectCategory(category.value || 'all');
 byId('allergen-jump').onclick = () => {
   const panel = byId('signature-allergens');
   panel.focus({preventScroll: true});
@@ -371,12 +388,10 @@ function refreshProductImages() {
     if (drink) {
       const photo = byId('detail-photo');
       photo.replaceChildren(productVisual(drink, 'detail'));
-      if (academyContent[drink.id]?.example) {
-        photo.append(element('figcaption', '', translate('Один из вариантов подачи', 'One serving option')));
-      }
       photo.hidden = false;
     }
   }
+  renderHeroVisual();
   for (const link of detail.querySelectorAll('.pairing-button')) {
     if (link.querySelector('.pairing-thumb')) continue;
     const pairedItem = drinks.find(item => item.id === link.value) || dishes.find(item => item.id === link.value);

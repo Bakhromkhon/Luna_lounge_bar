@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
-  <meta name="theme-color" content="#111a19">
+  <meta name="theme-color" content="#171a16">
   <title>Барная карта · LUNA Lounge & Bar</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="card.css">
@@ -32,13 +32,13 @@
   </header>
   <main>
     <section class="hero" aria-labelledby="title">
-      <div class="hero-art" aria-hidden="true"><div class="hero-orbit"></div></div>
+      <div class="hero-art" id="hero-art" aria-hidden="true"></div>
       <div class="hero-content shell">
-        <p class="hero-location"><span aria-hidden="true"></span><span data-en="Open 24 hours · Cosmos Pribaltiyskaya" data-ru="Круглосуточно · Cosmos Прибалтийская">Круглосуточно · Cosmos Прибалтийская</span></p>
-        <h1 id="title">LUNA</h1>
-        <p class="hero-subtitle">Lounge &amp; Bar</p>
+        <p class="hero-location"><span aria-hidden="true"></span><span data-en="Cosmos Pribaltiyskaya · Open 24 hours" data-ru="Cosmos Прибалтийская · круглосуточно">Cosmos Прибалтийская · круглосуточно</span></p>
+        <h1 id="title"><span data-en="Kitchen &amp; bar" data-ru="Кухня и бар">Кухня и бар</span></h1>
+        <p class="hero-subtitle" data-en="The LUNA menu, whenever you feel like it." data-ru="Меню LUNA — в любое время суток.">Меню LUNA — в любое время суток.</p>
         <div class="hero-actions">
-          <a class="primary" href="#menu" data-en="Menu" data-ru="Меню">Меню</a>
+          <a class="primary" href="#menu" data-en="Explore the menu" data-ru="Смотреть меню">Смотреть меню</a>
           <a class="secondary" href="#visit" data-en="How to find us" data-ru="Как найти">Как найти</a>
         </div>
       </div>
@@ -57,7 +57,6 @@
           <input type="search" id="search" placeholder="Поиск напитка" aria-label="Поиск напитка">
         </label>
         <div id="tabs" role="group" aria-label="Разделы меню" class="quick-tabs"></div>
-        <div class="category-picker"><select id="category" aria-label="Категория напитков"></select></div>
       </div>
       <p class="sr-only" id="results" role="status"></p>
       <div id="items"></div>

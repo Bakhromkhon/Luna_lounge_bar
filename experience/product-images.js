@@ -77,7 +77,7 @@ function productVisual(item, variant) {
   image.src = sources[0];
   image.alt = '';
   image.decoding = 'async';
-  image.loading = variant === 'detail' ? 'eager' : 'lazy';
+  image.loading = variant === 'detail' || variant === 'hero' ? 'eager' : 'lazy';
   image.onerror = () => {
     visual.classList.add('is-fallback');
     image.remove();
